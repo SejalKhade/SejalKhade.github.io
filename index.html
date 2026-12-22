@@ -1,100 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230b1220%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27%23ffd166%27 font-family=%27Arial%27 font-weight=%27700%27%3ESK%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sejal Khade | Data & Analytics Engineer</title>
-<meta name="description" content="Data and analytics engineer. Pipelines, experiments and applied AI projects with measured results, live dashboards and open code.">
+<meta name="description" content="Data and analytics engineer. Pipelines, experiments and applied AI with measured results, live dashboards and open code.">
 <meta property="og:title" content="Sejal Khade | Data & Analytics Engineer">
-<meta property="og:description" content="Pipelines, experiments and applied AI with measured results.">
+<meta property="og:description" content="Scroll through a live 3D data pipeline: real projects, measured results.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1220;--navy2:#121c33;--ink:#141821;--mute:#5a6070;--line:#e3e5ea;--bg:#f6f7f9;--card:#fff;--acc:#2f6bff;--acc2:#7c5cff;--good:#12a46b;--bad:#e5484d}
+:root{--bg:#04060d;--ink:#e9eefc;--mute:#97a3c3;--line:rgba(255,255,255,.1);--glass:rgba(10,15,30,.62);--bronze:#e0905a;--silver:#b8c4e0;--gold:#ffd166;--c1:#58a6ff;--c2:#9d7cff;--good:#2ee59d;--bad:#ff5d6c}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
-a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(8px)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
-nav b{color:#fff;font-weight:700}nav a{color:#c9d3ea;margin-left:22px;font-size:14.5px}nav a:hover{color:#fff;text-decoration:none}
-.hero{background:radial-gradient(900px 400px at 85% -10%,rgba(124,92,255,.35),transparent),radial-gradient(700px 400px at 0% 0%,rgba(47,107,255,.35),transparent),var(--navy);color:#fff;padding:84px 0 64px}
-.hero h1{font-size:50px;line-height:1.08;margin:0 0 18px;letter-spacing:-.025em;max-width:820px}
-.hero h1 span{background:linear-gradient(90deg,#7fa6ff,#b49cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:19px;color:#b9c4de;max-width:680px;margin:0 0 26px}
-.btns a{display:inline-block;padding:11px 20px;border-radius:9px;font-weight:600;font-size:15px;margin:0 10px 10px 0;border:1px solid #3a4666;color:#fff}
-.btns a.p{background:var(--acc);border-color:var(--acc)}.btns a:hover{text-decoration:none;filter:brightness(1.1)}
-.meta{color:#93a0bf;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 22px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
-.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
-.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{font-size:13.5px;color:#a9b5d1}
-section{padding:60px 0}section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-h2{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 30px;max-width:720px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:28px;box-shadow:0 1px 2px rgba(10,20,40,.04)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--c1);text-decoration:none}a:hover{text-decoration:underline}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.fallback #gl{display:none}.fallback body{background:radial-gradient(1000px 600px at 70% 10%,#1b2a66,transparent),var(--bg)}
+#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,rgba(4,6,13,.75))}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(88,166,255,.13),transparent 65%);transform:translate(-50%,-50%);left:50%;top:50%}
+main,nav,footer{position:relative;z-index:2}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(4,6,13,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+nav b{font-family:'Space Grotesk';font-size:18px}nav a{color:var(--mute);margin-left:24px;font-size:14.5px}nav a:hover{color:#fff;text-decoration:none}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;z-index:30;background:linear-gradient(90deg,var(--bronze),var(--silver),var(--gold));box-shadow:0 0 12px var(--gold)}
+#stage{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:14px;font:500 11px 'JetBrains Mono',monospace;color:var(--mute)}
+#stage a{display:flex;align-items:center;gap:8px;justify-content:flex-end;color:var(--mute)}#stage a i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mute);display:block;transition:.25s}
+#stage a.on{color:#fff}#stage a.on i{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+section{min-height:100vh;display:flex;align-items:center;padding:110px 0}
+section.free{align-items:flex-start}
+.eyebrow{font:500 12.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:inline-flex;align-items:center;gap:10px}
+.eyebrow i{width:26px;height:2px;display:block}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,13,.78) 0%,rgba(4,6,13,.55) 45%,transparent 75%);pointer-events:none}.hero .wrap{position:relative}.hero{position:relative}.hero h1{font-size:clamp(40px,6.4vw,78px);line-height:1.02;margin:0 0 22px;max-width:760px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--bronze),var(--gold) 50%,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font:500 20px 'JetBrains Mono',monospace;color:var(--c1);height:30px;margin-bottom:16px}.role:after{content:"▍";animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+.lead{font-size:18.5px;color:var(--mute);max-width:600px;margin:0 0 28px}
+.btns a{display:inline-block;padding:13px 24px;border-radius:12px;font-weight:600;font-size:15px;margin:0 12px 12px 0;border:1px solid var(--line);color:#fff;background:rgba(255,255,255,.04);transition:.2s}
+.btns a.p{background:linear-gradient(135deg,var(--c1),var(--c2));border:0;box-shadow:0 8px 30px rgba(88,166,255,.35)}.btns a:hover{transform:translateY(-3px);text-decoration:none}
+.meta{color:var(--mute);font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 24px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(12px)}
+.stat b{display:block;font:700 32px 'Space Grotesk';background:linear-gradient(90deg,#fff,var(--silver));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{font-size:13px;color:var(--mute)}
+.scrollhint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font:500 11px 'JetBrains Mono';color:var(--mute);letter-spacing:.2em;text-align:center}
+.scrollhint:after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--gold),transparent);animation:d 1.6s infinite}@keyframes d{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+h2.t{font-size:clamp(32px,4.4vw,52px);margin:0 0 10px;line-height:1.08}.sub{color:var(--mute);margin:0 0 34px;max-width:660px;font-size:17px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.case{margin-bottom:34px;overflow:hidden;transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
 .case .top{display:grid;grid-template-columns:1.05fr 1fr}
-.case .shot{background:#0f1626;display:block;position:relative;min-height:340px}.case .shot a{position:absolute;inset:0}
-.case .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
-.case .body{padding:26px 28px}
-.case h3{font-size:23px;margin:8px 0 4px;letter-spacing:-.01em}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:3px 10px;border-radius:99px;background:#e8efff;color:var(--acc);margin-right:6px}.tag.s{background:#eef0f3;color:var(--mute)}
-.ps{display:grid;gap:10px;margin:14px 0}.ps h4{margin:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}.ps p{margin:2px 0 0;font-size:15px}
-.stack{font-size:13px;color:var(--mute);margin:10px 0}
-.links a{margin-right:18px;font-weight:650;font-size:15px}
-.viz{padding:22px 28px 26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:34px;background:#fbfbfd}
-.viz h5{margin:0 0 12px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
-.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
-.bar i{display:block;height:20px;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
-.bar i.r{background:var(--bad)}.bar i.g{background:var(--good)}.bar i.m{background:#aab2c5}
-.bar b{text-align:right}
-.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.flow div{font-size:13px;font-weight:600;padding:8px 12px;border-radius:9px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03)}
-.flow div.b{background:#f6e7d8;border-color:#e8cfb4}.flow div.s{background:#e6eaf0}.flow div.gd{background:#fff3c8;border-color:#ecd98a}.flow div.o{background:#e8efff;border-color:#c7d7ff}
-.flow em{font-style:normal;color:#9aa1b3}
-.note{font-size:13px;color:var(--mute);margin-top:10px}
-.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;padding:7px 15px;border-radius:99px;margin:0 8px 8px 0;cursor:pointer}
-.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;transition:.15s}
-.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,20,40,.08)}
-.card h3{font-size:16.5px;margin:0 0 8px}.card p{font-size:14.5px;color:var(--mute);margin:10px 0 10px;flex:1}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.how b{display:block;margin-bottom:4px}.how p{margin:0;color:var(--mute);font-size:15px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.skills{display:grid;grid-template-columns:150px 1fr;gap:12px 18px;font-size:15.5px}.skills b{font-weight:650}
-.chips span{display:inline-block;background:#eef1f7;border-radius:7px;padding:2px 9px;margin:2px 4px 2px 0;font-size:14px}
-.bg p{margin:0 0 14px}.bg b{display:block}
-footer{background:var(--navy);color:#9aa6c4;padding:44px 0;font-size:14.5px}footer a{color:#cfd9f2}
-.cta{background:var(--navy2);color:#fff;border-radius:18px;padding:34px;text-align:center}.cta h2{margin-bottom:8px}.cta p{color:#b3bfdc;margin:0 0 18px}
-@media(max-width:860px){.hero h1{font-size:34px}.stats,.grid,.how,.two,.viz,.case .top{grid-template-columns:1fr}.skills{grid-template-columns:1fr}nav a{margin-left:12px}.bar{grid-template-columns:110px 1fr 50px}}
+.shot{position:relative;min-height:360px;background:#0a101e;overflow:hidden}
+.shot a{position:absolute;inset:0}.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .6s}
+.case:hover .shot img{transform:scale(1.04)}
+.shot:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,rgba(10,15,30,.9))}
+.body{padding:30px 32px}
+.body h3{font-size:28px;margin:10px 0 6px}
+.tag{display:inline-block;font:600 11px 'JetBrains Mono';letter-spacing:.05em;padding:4px 11px;border-radius:99px;background:rgba(88,166,255,.14);color:var(--c1);margin-right:6px;border:1px solid rgba(88,166,255,.25)}.tag.s{background:rgba(255,255,255,.06);color:var(--mute);border-color:var(--line)}
+.ps{display:grid;gap:12px;margin:16px 0}.ps h4{margin:0;font:500 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.14em;color:var(--gold)}.ps p{margin:3px 0 0;font-size:15px;color:#d5dcf0}
+.stack{font:500 12.5px 'JetBrains Mono';color:var(--mute);margin:12px 0}
+.links a{margin-right:20px;font-weight:600;font-size:15px}
+.viz{padding:24px 32px 28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:40px;background:rgba(255,255,255,.02)}
+.viz h5{margin:0 0 14px;font:500 11.5px 'JetBrains Mono';color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
+.bar{display:grid;grid-template-columns:150px 1fr 58px;gap:12px;align-items:center;margin:10px 0;font-size:14px}
+.bar i{display:block;height:20px;border-radius:6px;background:linear-gradient(90deg,var(--c1),var(--c2));width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar i.r{background:linear-gradient(90deg,#ff5d6c,#ff8f6c)}.bar i.g{background:linear-gradient(90deg,#16c784,#2ee59d)}.bar i.m{background:#5d6785}
+.bar b{text-align:right;font-family:'Space Grotesk'}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow div{font:600 12.5px Inter;padding:9px 13px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.flow div.b{background:rgba(224,144,90,.16);border-color:rgba(224,144,90,.45);color:#ffcfa8}.flow div.sv{background:rgba(184,196,224,.14);border-color:rgba(184,196,224,.4)}
+.flow div.gd{background:rgba(255,209,102,.15);border-color:rgba(255,209,102,.5);color:#ffe6a8}.flow div.o{background:rgba(88,166,255,.14);border-color:rgba(88,166,255,.4);color:#bcd8ff}
+.flow em{font-style:normal;color:#5f6b8d}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.filters button{font:500 14px Inter;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);padding:8px 17px;border-radius:99px;margin:0 8px 10px 0;cursor:pointer;transition:.2s}
+.filters button.on,.filters button:hover{background:linear-gradient(135deg,var(--c1),var(--c2));border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:22px;display:flex;flex-direction:column;transition:transform .15s ease-out,border-color .2s;position:relative;overflow:hidden}
+.card:hover{border-color:rgba(255,209,102,.45)}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.1),transparent 60%);opacity:0;transition:.2s}.card:hover:before{opacity:1}
+.card h3{font-size:18px;margin:0 0 10px;position:relative}.card p{font-size:14.5px;color:#b5c0dc;margin:12px 0;flex:1;position:relative}
+.card .stack{margin:0 0 12px;position:relative}.card .links{position:relative}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.how div{padding:26px}.how b{display:block;font:600 22px 'Space Grotesk';margin-bottom:6px}.how p{margin:0;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bg p{margin:0 0 16px;color:#cbd3ea}.bg b{display:block;color:#fff;font-size:17px}
+#sphere{position:relative;height:420px;perspective:900px;cursor:grab}
+#sphere span{position:absolute;left:50%;top:50%;font:600 15px 'Space Grotesk';white-space:nowrap;will-change:transform,opacity;padding:2px 8px;border-radius:8px}
+.cta{padding:56px 34px;text-align:center;width:100%}.cta h2{font-size:clamp(30px,4vw,46px);margin:0 0 12px}.cta p{color:var(--mute);margin:0 auto 26px;max-width:560px}
+footer{padding:34px 0 50px;color:#6f7b9c;font-size:13.5px;text-align:center}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){#stage{display:none}.stats,.grid,.how,.two,.viz,.case .top{grid-template-columns:1fr}.ps[style]{grid-template-columns:1fr!important}.bar{grid-template-columns:110px 1fr 50px}nav a{margin-left:12px}.shot{min-height:240px}#sphere{height:340px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
 </style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
-<nav><div class="wrap"><b>Sejal Khade</b><div><a href="#work">Case studies</a><a href="#projects">All projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+<canvas id="gl"></canvas><div id="vignette"></div><div id="glow"></div><div id="prog"></div>
+<nav><div class="wrap"><b>Sejal Khade</b><div><a href="#top">Source</a><a href="#work">Case studies</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
+<div id="stage"><a href="#top" class="on">SOURCE<i></i></a><a href="#work">BRONZE<i></i></a><a href="#projects">SILVER<i></i></a><a href="#about">GOLD<i></i></a><a href="#contact">DASHBOARD<i></i></a></div>
 
-<header class="hero"><div class="wrap">
-  <h1>I build data pipelines, experiments and AI systems, and <span>prove they work with numbers.</span></h1>
-  <p class="lead">Data and analytics engineer with an M.S. in Data Science (UT Arlington). Real public datasets, tested pipelines, live dashboards, open code. Every project says what is real and what is simulated.</p>
+<main>
+<section class="hero" id="top"><div class="wrap">
+  <div class="eyebrow" style="color:var(--bronze)"><i style="background:var(--bronze)"></i>Stage 00 · Source</div>
+  <h1>I build data pipelines and AI systems, and <em>prove they work.</em></h1>
+  <div class="role" id="role"></div>
+  <p class="lead">M.S. Data Science, UT Arlington. Real public datasets, tested pipelines, live dashboards and open code. Scroll to follow the data from raw source to decision.</p>
   <div class="btns"><a class="p" href="#work">View case studies</a><a href="https://www.linkedin.com/in/sejallk/">LinkedIn</a><a href="https://github.com/SejalKhade">GitHub</a></div>
   <div class="meta"><span>📍 Fremont, CA · open to relocate across the US</span><span>🎯 Data Engineer · Analytics Engineer · Data Analyst · Applied AI</span></div>
   <div class="stats">
-    <div class="stat"><b>3.44M</b><span>utility-storm records in a medallion pipeline</span></div>
-    <div class="stat"><b>64K</b><span>customers in a randomized email test: +7.7 pt lift</span></div>
-    <div class="stat"><b>48</b><span>dbt tests on a financial reconciliation pipeline</span></div>
-    <div class="stat"><b>33% → 99%</b><span>simulated shipments completed with agent recovery</span></div>
+    <div class="stat tilt"><b data-n="3.44" data-d="2" data-s="M">0</b><span>utility-storm records in a medallion pipeline</span></div>
+    <div class="stat tilt"><b data-n="64" data-s="K">0</b><span>customers in a randomized email test: +7.7 pt lift</span></div>
+    <div class="stat tilt"><b data-n="48">0</b><span>dbt tests on a reconciliation pipeline</span></div>
+    <div class="stat tilt"><b>33% → 99%</b><span>simulated shipments completed with agent recovery</span></div>
   </div>
-</div></header>
+</div><div class="scrollhint">SCROLL</div></section>
 
-<section id="work"><div class="wrap">
-  <h2>Case studies</h2>
-  <p class="sub">Each one: the question, what I built, and the measured result.</p>
+<section class="free" id="work"><div class="wrap">
+  <div class="eyebrow" style="color:var(--bronze)"><i style="background:var(--bronze)"></i>Stage 01 · Bronze</div>
+  <h2 class="t">Case studies</h2>
+  <p class="sub">Each one: the question, what I built, and the measured result. Click a screenshot to open the live app.</p>
 
-  <article class="case">
+  <article class="case glass rv tilt3">
     <div class="top">
-      <div class="shot"><a href="https://sejjjallll-power-outage-risk-dashboard.hf.space"><img src="img/outage.png" alt="Power Outage Risk dashboard showing 1,677 utilities, 336 high risk, state choropleth and risk charts"></a></div>
+      <div class="shot"><a href="https://sejjjallll-power-outage-risk-dashboard.hf.space"><img src="img/outage.png" alt="Power Outage Risk dashboard" loading="lazy"></a></div>
       <div class="body">
-        <span class="tag">Data engineering</span><span class="tag s">Real data: EIA-861 + NOAA</span>
+        <span class="tag">DATA ENGINEERING</span><span class="tag s">REAL · EIA-861 + NOAA</span>
         <h3>Power Outage Risk Pipeline</h3>
         <div class="ps">
           <div><h4>Question</h4><p>Which US electric utilities are most likely to have poor reliability when storms hit?</p></div>
-          <div><h4>Built</h4><p>A Bronze, Silver, Gold pipeline over 3.44M records. dbt models, Prefect and Airflow orchestration, 28 MLflow experiments, SHAP explanations, a FastAPI service and a live dashboard for 1,677 utilities.</p></div>
+          <div><h4>Built</h4><p>A Bronze, Silver, Gold pipeline over 3.44M records: dbt models, Prefect and Airflow orchestration, 28 MLflow experiments, SHAP explanations, a FastAPI service and a live dashboard for 1,677 utilities.</p></div>
           <div><h4>Result</h4><p>Early models scored a perfect 1.0. I found the leak (SAIDI-derived features), removed it, and reported the honest 0.667.</p></div>
         </div>
         <div class="stack">PySpark · dbt · Airflow · MLflow · SHAP · FastAPI · Docker · AWS S3/Athena · Azure Data Factory · Fabric</div>
@@ -102,24 +133,24 @@ footer{background:var(--navy);color:#9aa6c4;padding:44px 0;font-size:14.5px}foot
       </div>
     </div>
     <div class="viz">
-      <div><h5>Pipeline</h5><div class="flow"><div class="s">EIA-861 + NOAA</div><em>→</em><div class="b">Bronze</div><em>→</em><div class="s">Silver (dbt)</div><em>→</em><div class="gd">Gold</div><em>→</em><div class="o">MLflow · SHAP</div><em>→</em><div class="o">FastAPI · Dashboard</div></div><p class="note">Layers publish to AWS S3 (Athena) or Azure ADLS Gen2 with an ARM-deployable Data Factory pipeline.</p></div>
-      <div><h5>Model ROC-AUC, before and after the leakage fix</h5>
-        <div class="bar"><span>With leaked features</span><i class="r" style="width:100%"></i><b>1.00</b></div>
-        <div class="bar"><span>After fix</span><i class="g" style="width:66.7%"></i><b>0.667</b></div>
+      <div><h5>Pipeline</h5><div class="flow"><div class="sv">EIA-861 + NOAA</div><em>→</em><div class="b">Bronze</div><em>→</em><div class="sv">Silver · dbt</div><em>→</em><div class="gd">Gold</div><em>→</em><div class="o">MLflow · SHAP</div><em>→</em><div class="o">FastAPI · Dashboard</div></div><p class="note">Layers publish to AWS S3 (Athena) or Azure ADLS Gen2 with an ARM-deployable Data Factory pipeline.</p></div>
+      <div><h5>ROC-AUC before and after the leakage fix</h5>
+        <div class="bar"><span>With leaked features</span><i class="r" data-w="100"></i><b>1.00</b></div>
+        <div class="bar"><span>After fix</span><i class="g" data-w="66.7"></i><b>0.667</b></div>
         <p class="note">A score that looks too good is a bug. Catching it is the job.</p></div>
     </div>
   </article>
 
-  <article class="case">
+  <article class="case glass rv tilt3">
     <div class="top">
-      <div class="shot"><a href="https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/"><img src="img/hsr.png" alt="Texas HSR and Robotaxi dashboard with KPIs and corridor map"></a></div>
+      <div class="shot"><a href="https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/"><img src="img/hsr.png" alt="Texas HSR and Robotaxi dashboard" loading="lazy"></a></div>
       <div class="body">
-        <span class="tag">Data engineering</span><span class="tag s">Real data: 7 government sources</span>
+        <span class="tag">DATA ENGINEERING</span><span class="tag s">REAL · 7 GOV SOURCES</span>
         <h3>Texas High-Speed Rail + Robotaxi Cost Analysis</h3>
         <div class="ps">
           <div><h4>Question</h4><p>What do cost, emissions and demand look like if high-speed rail is paired with robotaxi first and last mile on Texas corridors?</p></div>
-          <div><h4>Built</h4><p>A pipeline joining 7 public datasets (TxDOT, BTS, ERCOT, EPA, Census) with Pandera validation, a DuckDB model, 3 adoption scenarios and a 1,000-run Monte Carlo, served in a Streamlit app. 29 tests.</p></div>
-          <div><h4>Result</h4><p>An interactive decision tool: pick a scenario and routes, and see riders, CO₂ avoided, revenue and cost versus flying and driving.</p></div>
+          <div><h4>Built</h4><p>A pipeline joining 7 public datasets (TxDOT, BTS, ERCOT, EPA, Census) with Pandera validation, a DuckDB model, 3 adoption scenarios and a 1,000-run Monte Carlo, served in Streamlit. 29 tests.</p></div>
+          <div><h4>Result</h4><p>An interactive decision tool: choose a scenario and routes, and see riders, CO₂ avoided, revenue and cost versus flying and driving.</p></div>
         </div>
         <div class="stack">DuckDB · Pandera · Monte Carlo · Streamlit · GitHub Actions</div>
         <div class="links"><a href="https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/">Live app ↗</a><a href="https://github.com/SejalKhade/Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis">Code</a></div>
@@ -127,118 +158,227 @@ footer{background:var(--navy);color:#9aa6c4;padding:44px 0;font-size:14.5px}foot
     </div>
   </article>
 
-  <article class="case">
-    <div class="top" style="grid-template-columns:1fr">
-      <div class="body">
-        <span class="tag">Analytics &amp; experimentation</span><span class="tag s">Real data: Hillstrom randomized test</span>
-        <h3>Email Campaign Incrementality</h3>
-        <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:24px">
-          <div><h4>Question</h4><p>Did two email campaigns cause purchases, or reach people who would have bought anyway?</p></div>
-          <div><h4>Built</h4><p>Analysis of 64,000 customers against a no-email holdout. Checked randomization (SRM, covariate balance), then replicated every test in R.</p></div>
-          <div><h4>Result</h4><p>+7.7 pt visit lift (p &lt; 0.001), $770 incremental revenue per 1,000 emails. A targeting rule cuts sends 45% and keeps 89% of the lift.</p></div>
-        </div>
-        <div class="stack">SQL · Python · R · statsmodels · DuckDB</div>
-        <div class="links"><a href="https://github.com/SejalKhade/email-campaign-incrementality">Code</a></div>
+  <article class="case glass rv tilt3">
+    <div class="body" style="padding-bottom:6px">
+      <span class="tag">ANALYTICS & EXPERIMENTATION</span><span class="tag s">REAL · HILLSTROM RANDOMIZED TEST</span>
+      <h3>Email Campaign Incrementality</h3>
+      <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:26px">
+        <div><h4>Question</h4><p>Did two email campaigns cause purchases, or reach people who would have bought anyway?</p></div>
+        <div><h4>Built</h4><p>Analysis of 64,000 customers against a no-email holdout. Checked randomization (SRM, covariate balance), then replicated every test in R.</p></div>
+        <div><h4>Result</h4><p>+7.7 pt visit lift (p &lt; 0.001), $770 incremental revenue per 1,000 emails. A targeting rule cuts sends 45% and keeps 89% of the lift.</p></div>
       </div>
+      <div class="stack">SQL · Python · R · statsmodels · DuckDB</div>
+      <div class="links"><a href="https://github.com/SejalKhade/email-campaign-incrementality">Code</a></div>
     </div>
-    <div class="viz">
-      <div><h5>Women's email: visit lift by customer segment (pts)</h5>
-        <div class="bar"><span>Past women's buyers</span><i style="width:100%"></i><b>+7.3</b></div>
-        <div class="bar"><span>Everyone else</span><i class="m" style="width:15%"></i><b>+1.1</b></div>
-        <p class="note">The campaign only works for one segment, so the targeting rule sends to that segment.</p></div>
+    <div class="viz" style="margin-top:20px">
+      <div><h5>Women's email: visit lift by segment (pts)</h5>
+        <div class="bar"><span>Past women's buyers</span><i data-w="100"></i><b>+7.3</b></div>
+        <div class="bar"><span>Everyone else</span><i class="m" data-w="15"></i><b>+1.1</b></div>
+        <p class="note">The campaign works for one segment, so the targeting rule sends to that segment.</p></div>
       <div><h5>Targeting rule vs sending to everyone</h5>
-        <div class="bar"><span>Emails sent</span><i class="m" style="width:55%"></i><b>−45%</b></div>
-        <div class="bar"><span>Lift kept</span><i class="g" style="width:89%"></i><b>89%</b></div>
+        <div class="bar"><span>Emails sent</span><i class="m" data-w="55"></i><b>−45%</b></div>
+        <div class="bar"><span>Lift kept</span><i class="g" data-w="89"></i><b>89%</b></div>
         <p class="note">Send fewer emails, keep nearly all of the effect.</p></div>
     </div>
   </article>
 
-  <article class="case">
-    <div class="top" style="grid-template-columns:1fr">
-      <div class="body">
-        <span class="tag">Applied AI</span><span class="tag s">Simulated, seeded, reproducible</span>
-        <h3>Shipment Agent Orchestrator</h3>
-        <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:24px">
-          <div><h4>Question</h4><p>When many AI agents run in parallel, calls time out, carriers decline and processes crash. How do you stop work being lost?</p></div>
-          <div><h4>Built</h4><p>An asyncio engine with a concurrency cap, retries with backoff and jitter, crash-safe SQLite state, a full decision trace and a human escalation queue. 7 tests.</p></div>
-          <div><h4>Result</h4><p>200 shipments, 25% of agent calls failing: 66 delivered without retries, 198 with them. The other 2 go to a person with a reason.</p></div>
-        </div>
-        <div class="stack">Python · asyncio · SQLite · pytest</div>
-        <div class="links"><a href="https://github.com/SejalKhade/shipment-agent-orchestrator">Code</a></div>
+  <article class="case glass rv tilt3">
+    <div class="body" style="padding-bottom:6px">
+      <span class="tag">APPLIED AI</span><span class="tag s">SIMULATED · SEEDED · REPRODUCIBLE</span>
+      <h3>Shipment Agent Orchestrator</h3>
+      <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:26px">
+        <div><h4>Question</h4><p>When many AI agents run in parallel, calls time out, carriers decline and processes crash. How do you stop work being lost?</p></div>
+        <div><h4>Built</h4><p>An asyncio engine with a concurrency cap, retries with backoff and jitter, crash-safe SQLite state, a full decision trace and a human escalation queue. 7 tests.</p></div>
+        <div><h4>Result</h4><p>200 shipments, 25% of agent calls failing: 66 delivered without retries, 198 with them. The other 2 go to a person with a reason.</p></div>
       </div>
+      <div class="stack">Python · asyncio · SQLite · pytest</div>
+      <div class="links"><a href="https://github.com/SejalKhade/shipment-agent-orchestrator">Code</a></div>
     </div>
-    <div class="viz">
+    <div class="viz" style="margin-top:20px">
       <div><h5>Flow</h5><div class="flow"><div class="o">Quote</div><em>→</em><div class="o">Dispatch</div><em>→</em><div class="o">Track</div><em>→</em><div class="o">Notify</div></div><p class="note">Each step: run, retry with backoff on failure, then escalate to a human. Every finished step is saved before the next starts.</p></div>
       <div><h5>Shipments delivered, out of 200</h5>
-        <div class="bar"><span>No retries</span><i class="r" style="width:33%"></i><b>33%</b></div>
-        <div class="bar"><span>Retries + backoff</span><i class="g" style="width:99%"></i><b>99%</b></div></div>
+        <div class="bar"><span>No retries</span><i class="r" data-w="33"></i><b>33%</b></div>
+        <div class="bar"><span>Retries + backoff</span><i class="g" data-w="99"></i><b>99%</b></div></div>
     </div>
   </article>
 
-  <article class="case">
-    <div class="top" style="grid-template-columns:1fr">
-      <div class="body">
-        <span class="tag">Data quality</span><span class="tag s">Synthetic data</span>
-        <h3>Recon Sentry: Financial Reconciliation</h3>
-        <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:24px">
-          <div><h4>Question</h4><p>Money moves between merchants, a platform and servicers, and the three ledgers rarely agree.</p></div>
-          <div><h4>Built</h4><p>A dbt pipeline of 10 models that finds 7 types of financial break, on DuckDB locally and Snowflake in the cloud, orchestrated with Prefect and CI.</p></div>
-          <div><h4>Result</h4><p>48 dbt tests prove each break type is caught, so finance can trust the reconciliation report.</p></div>
-        </div>
-        <div class="stack">dbt · DuckDB · Snowflake · Prefect · GitHub Actions</div>
-        <div class="links"><a href="https://github.com/SejalKhade/recon-sentry">Code</a></div>
+  <article class="case glass rv tilt3">
+    <div class="body" style="padding-bottom:6px">
+      <span class="tag">DATA QUALITY</span><span class="tag s">SYNTHETIC DATA</span>
+      <h3>Recon Sentry: Financial Reconciliation</h3>
+      <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:26px">
+        <div><h4>Question</h4><p>Money moves between merchants, a platform and servicers, and the three ledgers rarely agree.</p></div>
+        <div><h4>Built</h4><p>A dbt pipeline of 10 models that finds 7 types of financial break, on DuckDB locally and Snowflake in the cloud, orchestrated with Prefect and CI.</p></div>
+        <div><h4>Result</h4><p>48 dbt tests prove each break type is caught, so finance can trust the reconciliation report.</p></div>
       </div>
+      <div class="stack">dbt · DuckDB · Snowflake · Prefect · GitHub Actions</div>
+      <div class="links"><a href="https://github.com/SejalKhade/recon-sentry">Code</a></div>
     </div>
-    <div class="viz" style="grid-template-columns:1fr"><div><h5>Pipeline</h5><div class="flow"><div class="s">Merchant · Platform · Servicer ledgers</div><em>→</em><div class="b">Staging</div><em>→</em><div class="s">10 dbt models</div><em>→</em><div class="gd">7 break detectors</div><em>→</em><div class="o">48 tests</div><em>→</em><div class="o">Report</div></div></div></div>
+    <div class="viz" style="grid-template-columns:1fr;margin-top:20px"><div><h5>Pipeline</h5><div class="flow"><div class="sv">Merchant · Platform · Servicer ledgers</div><em>→</em><div class="b">Staging</div><em>→</em><div class="sv">10 dbt models</div><em>→</em><div class="gd">7 break detectors</div><em>→</em><div class="o">48 tests</div><em>→</em><div class="o">Report</div></div></div></div>
   </article>
 </div></section>
 
-<section class="alt" id="projects"><div class="wrap">
-  <h2>All projects</h2>
+<section class="free" id="projects"><div class="wrap">
+  <div class="eyebrow" style="color:var(--silver)"><i style="background:var(--silver)"></i>Stage 02 · Silver</div>
+  <h2 class="t">All projects</h2>
   <p class="sub">Filter by area. Every card shows whether the data is real, synthetic or simulated.</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
-</div></section>
-
-<section><div class="wrap">
-  <h2>How I work</h2>
-  <p class="sub">The same habits show up in every repo.</p>
-  <div class="how">
-    <div><b>Tested</b><p>dbt tests, pytest suites and CI gates, so a pipeline proves its own output.</p></div>
-    <div><b>Measured</b><p>Results come from benchmarks, holdouts and baselines, not from claims.</p></div>
-    <div><b>Honest</b><p>Synthetic and simulated data is labeled. Leaks, gaps and limits are written down.</p></div>
+  <div class="how" style="margin-top:70px">
+    <div class="glass rv tilt3"><b>Tested</b><p>dbt tests, pytest suites and CI gates, so a pipeline proves its own output.</p></div>
+    <div class="glass rv tilt3"><b>Measured</b><p>Results come from benchmarks, holdouts and baselines, not from claims.</p></div>
+    <div class="glass rv tilt3"><b>Honest</b><p>Synthetic and simulated data is labeled. Leaks, gaps and limits are written down.</p></div>
   </div>
 </div></section>
 
-<section class="alt" id="about"><div class="wrap two">
-  <div class="bg">
-    <h2>Background</h2>
-    <p style="margin-top:14px"><b>M.S. Data Science, University of Texas at Arlington</b>May 2026</p>
-    <p><b>PHN Technology</b>Analyzed 502K+ UPI payment transactions across 7 apps, found 17K+ suspected-fraud flags, and automated reporting that saved about 10 hours a week, with Excel and Tableau dashboards.</p>
-    <p><b>SEAR Labs, UT Arlington</b>Research on rooftop solar potential for 8,612 commercial buildings across 11 DFW counties, using geospatial analysis and Power BI.</p>
-  </div>
-  <div>
-    <h2>Skills</h2>
-    <div class="skills" style="margin-top:14px">
-      <b>Languages</b><div class="chips"><span>SQL</span><span>Python</span><span>R</span><span>VBA</span></div>
-      <b>Data platforms</b><div class="chips"><span>Snowflake</span><span>BigQuery</span><span>DuckDB</span><span>PySpark</span><span>Databricks</span><span>AWS S3 / Athena</span><span>Azure Data Factory</span><span>Fabric</span></div>
-      <b>Pipelines</b><div class="chips"><span>dbt</span><span>Airflow</span><span>Dagster</span><span>Prefect</span><span>Pandera</span><span>GitHub Actions</span></div>
-      <b>BI</b><div class="chips"><span>Power BI</span><span>Tableau</span><span>Looker Studio</span><span>Streamlit</span><span>Excel</span></div>
-      <b>Stats &amp; ML</b><div class="chips"><span>A/B testing</span><span>Incrementality</span><span>statsmodels</span><span>scikit-learn</span><span>MLflow</span><span>SHAP</span></div>
-      <b>AI</b><div class="chips"><span>Claude API</span><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>FastAPI</span><span>Docker</span></div>
+<section id="about"><div class="wrap">
+  <div class="eyebrow" style="color:var(--gold)"><i style="background:var(--gold)"></i>Stage 03 · Gold</div>
+  <div class="two">
+    <div class="bg glass" style="padding:34px">
+      <h2 class="t">Background</h2>
+      <p style="margin-top:20px"><b>M.S. Data Science, University of Texas at Arlington</b>May 2026</p>
+      <p><b>PHN Technology</b>Analyzed 502K+ UPI payment transactions across 7 apps, found 17K+ suspected-fraud flags, and automated reporting that saved about 10 hours a week, with Excel and Tableau dashboards.</p>
+      <p><b>SEAR Labs, UT Arlington</b>Research on rooftop solar potential for 8,612 commercial buildings across 11 DFW counties, using geospatial analysis and Power BI.</p>
+      <p style="color:var(--mute);font-size:14px">Drag the sphere: the tools I use in the projects above.</p>
     </div>
+    <div id="sphere"></div>
   </div>
 </div></section>
 
-<section id="contact"><div class="wrap"><div class="cta">
-  <h2>Hiring for a data role?</h2>
-  <p>I'm open to Data Engineer, Analytics Engineer, Data Analyst and Applied AI roles anywhere in the US.</p>
-  <div class="btns"><a class="p" href="https://www.linkedin.com/in/sejallk/">Message me on LinkedIn</a><a href="https://github.com/SejalKhade">See the code</a></div>
-</div></div></section>
+<section id="contact"><div class="wrap">
+  <div class="eyebrow" style="color:var(--c1)"><i style="background:var(--c1)"></i>Stage 04 · Dashboard</div>
+  <div class="cta glass rv">
+    <h2>Hiring for a data role?</h2>
+    <p>I'm open to Data Engineer, Analytics Engineer, Data Analyst and Applied AI roles anywhere in the US.</p>
+    <div class="btns"><a class="p" href="https://www.linkedin.com/in/sejallk/">Message me on LinkedIn</a><a href="https://github.com/SejalKhade">See the code</a></div>
+  </div>
+</div></section>
+</main>
+<footer>© 2026 Sejal Khade · Projects marked Synthetic or Simulated use generated data by design, stated in each README. Screenshots are from the live apps.</footer>
 
-<footer><div class="wrap">© 2026 Sejal Khade · Projects marked Synthetic or Simulated use generated data by design, stated in each README. Screenshots are from the live apps.</div></footer>
+<script type="module">
+import * as THREE from 'three';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 
-<script>
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<800;
+const L=420, Z0=20;
+const ctr=z=>[Math.sin(z*0.04)*6, Math.cos(z*0.031)*4];
+let mx=0,my=0,scroll=0,target=0;
+
+try{
+const canvas=document.getElementById('gl');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:!small,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,small?1.5:2));renderer.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x04060d);scene.fog=new THREE.FogExp2(0x04060d,.011);
+const cam=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,700);
+
+// flowing data particles
+const N=small?7000:16000;
+const g=new THREE.BufferGeometry();const a=new Float32Array(N*4),pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){a[i*4]=Math.random();a[i*4+1]=Math.random();a[i*4+2]=Math.pow(Math.random(),.7);a[i*4+3]=Math.random()}
+g.setAttribute('aRand',new THREE.BufferAttribute(a,4));g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+uniforms:{uTime:{value:0},uL:{value:L},uSize:{value:small?2.2:2.6}},
+vertexShader:`uniform float uTime,uL,uSize;attribute vec4 aRand;varying vec3 vC;varying float vA;
+vec2 ctr(float z){return vec2(sin(z*0.04)*6.0,cos(z*0.031)*4.0);}
+void main(){float sp=5.0+aRand.w*14.0;float z=${Z0}.0-mod(aRand.x*uL+uTime*sp,uL);
+float r=2.6+aRand.z*8.5;float an=aRand.y*6.2831+uTime*0.15*(aRand.w-.5);
+vec2 c=ctr(z);vec3 p=vec3(c.x+cos(an)*r,c.y+sin(an)*r,z);
+float f=clamp((${Z0}.0-z)/uL,0.,1.);
+vec3 br=vec3(.88,.56,.35),sv=vec3(.72,.77,.88),gd=vec3(1.,.82,.4),bl=vec3(.35,.65,1.);
+vec3 col=f<.5?mix(br,sv,f*2.):mix(sv,gd,(f-.5)*2.);col=mix(col,bl,step(.82,aRand.w)*.8);
+vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=min(uSize*(.6+aRand.w)*(70./-mv.z),7.);gl_Position=projectionMatrix*mv;vC=col;vA=.55+.45*aRand.w;}`,
+fragmentShader:`varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float s=smoothstep(.5,0.,d);gl_FragColor=vec4(vC*.95,s*s*vA*.8);}`});
+const pts=new THREE.Points(g,pm);pts.frustumCulled=false;scene.add(pts);
+
+// stars
+const sg=new THREE.BufferGeometry(),sp=new Float32Array(2500*3);
+for(let i=0;i<2500;i++){const r=60+Math.random()*260,t=Math.random()*6.28,u=Math.random()*2-1,s=Math.sqrt(1-u*u);sp[i*3]=r*s*Math.cos(t);sp[i*3+1]=r*u;sp[i*3+2]=-L/2+r*s*Math.sin(t)*2}
+sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+scene.add(new THREE.Points(sg,new THREE.PointsMaterial({size:.5,color:0x8fa4d8,transparent:true,opacity:.55,depthWrite:false,fog:false})));
+
+// stage rings
+const stages=[[.0,0xe0905a],[.22,0xe0905a],[.46,0xb8c4e0],[.7,0xffd166],[.96,0x58a6ff]];
+const rings=[];
+stages.forEach(([f,c],i)=>{const z=Z0-L*f-(i?0:-30);const [cx,cy]=ctr(z);
+ const grp=new THREE.Group();grp.position.set(cx,cy,z);
+ const t=new THREE.Mesh(new THREE.TorusGeometry(12.5,.1,12,120),new THREE.MeshBasicMaterial({color:c}));grp.add(t);
+ const t2=new THREE.Mesh(new THREE.TorusGeometry(13.6,.04,8,90),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.5}));grp.add(t2);
+ const seg=new THREE.Mesh(new THREE.TorusGeometry(15,.06,8,80,Math.PI*1.2),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.7}));grp.add(seg);
+ grp.userData={t2,seg,s:i%2?1:-1};scene.add(grp);rings.push(grp)});
+
+// hero globe
+const globe=new THREE.Group();const [gx,gy]=ctr(6);globe.position.set(gx+(small?0:8.5),gy+(small?5:.5),6);
+const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(4.6,2),new THREE.MeshBasicMaterial({color:0x58a6ff,wireframe:true,transparent:true,opacity:.35}));
+const ico2=new THREE.Mesh(new THREE.IcosahedronGeometry(3.2,1),new THREE.MeshBasicMaterial({color:0xffd166,wireframe:true,transparent:true,opacity:.5}));
+const core=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,32),new THREE.MeshBasicMaterial({color:0xd9a548}));
+globe.add(ico,ico2,core);
+const ng=new THREE.BufferGeometry(),np=[];for(let i=0;i<260;i++){const u=Math.random()*2-1,t=Math.random()*6.283,s=Math.sqrt(1-u*u),r=4.6;np.push(r*s*Math.cos(t),r*u,r*s*Math.sin(t))}
+ng.setAttribute('position',new THREE.Float32BufferAttribute(np,3));
+globe.add(new THREE.Points(ng,new THREE.PointsMaterial({size:.22,color:0xaad0ff,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false})));
+for(let i=0;i<3;i++){const o=new THREE.Mesh(new THREE.TorusGeometry(6+i*.8,.025,6,160),new THREE.MeshBasicMaterial({color:i==1?0xffd166:0x58a6ff,transparent:true,opacity:.6}));o.rotation.set(1.2+i*.5,i*.9,0);globe.add(o)}
+// arcs between nodes
+const arcs=new THREE.Group();
+for(let k=0;k<14;k++){const p=i=>{const u=Math.random()*2-1,t=Math.random()*6.283,s=Math.sqrt(1-u*u);return new THREE.Vector3(4.6*s*Math.cos(t),4.6*u,4.6*s*Math.sin(t))};
+ const A=p(),B=p(),M=A.clone().add(B).multiplyScalar(.5).normalize().multiplyScalar(7.2);
+ const cv=new THREE.QuadraticBezierCurve3(A,M,B);
+ arcs.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(cv.getPoints(40)),new THREE.LineBasicMaterial({color:0xffd166,transparent:true,opacity:.45})))}
+globe.add(arcs);scene.add(globe);
+
+// bloom
+const comp=new EffectComposer(renderer);comp.addPass(new RenderPass(scene,cam));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),small?.45:.6,.55,.3);comp.addPass(bloom);comp.addPass(new OutputPass());
+
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+
+const clock=new THREE.Clock();
+function frame(){
+ const t=reduce?0:clock.getElapsedTime();
+ scroll+=(target-scroll)*.06;
+ pm.uniforms.uTime.value=t;
+ const cz=Z0+4-scroll*(L+2);const [cx,cy]=ctr(cz);const [lx,ly]=ctr(cz-18);
+ cam.position.set(cx*.9+mx*1.2,cy*.9-my*.8,cz);
+ cam.lookAt(lx,ly,cz-18);cam.rotation.z+=Math.sin(t*.2)*.01+ -mx*.02;
+ globe.rotation.y=t*.12;globe.rotation.x=Math.sin(t*.1)*.2;ico2.rotation.y=-t*.3;arcs.rotation.y=t*.05;
+ const gs=Math.max(0,1-scroll*7);globe.visible=gs>0.02;globe.scale.setScalar(.6+.4*gs);
+ rings.forEach(r=>{r.rotation.z=t*.15*r.userData.s;r.userData.t2.rotation.z=-t*.3;r.userData.seg.rotation.z=t*.6*r.userData.s});
+ comp.render();requestAnimationFrame(frame)}
+frame();
+}catch(e){console.warn('WebGL unavailable',e);document.documentElement.classList.add('fallback')}
+
+// scroll progress + stage nav
+const prog=document.getElementById('prog'),sn=[...document.querySelectorAll('#stage a')],secs=['top','work','projects','about','contact'].map(i=>document.getElementById(i));
+function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;target=Math.min(1,Math.max(0,scrollY/m));prog.style.width=target*100+'%';
+ let idx=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)idx=i});sn.forEach((a,i)=>a.classList.toggle('on',i==idx))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+// cursor glow
+const glow=document.getElementById('glow');addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
+
+// role typer
+const roles=['Data Engineer','Analytics Engineer','Applied AI Builder','Experiment Analyst'];let ri=0,ci=0,del=false;const rEl=document.getElementById('role');
+(function type(){const w=roles[ri];ci+=del?-1:1;rEl.textContent=w.slice(0,ci);let d=del?35:70;if(!del&&ci==w.length){del=true;d=1400}else if(del&&ci==0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(type,reduce?9e9:d)})();
+if(reduce)rEl.textContent=roles[0];
+
+// counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+ if(el.matches('[data-n]')){const n=+el.dataset.n,d=+(el.dataset.d||0),s=el.dataset.s||'',t0=performance.now();(function u(t){const p=Math.min(1,(t-t0)/1600),v=n*(1-Math.pow(1-p,3));el.textContent=v.toFixed(d)+s;if(p<1)requestAnimationFrame(u)})(t0)}
+ if(el.classList.contains('rv')){el.classList.add('in');el.querySelectorAll('.bar i[data-w]').forEach(b=>setTimeout(()=>b.style.width=b.dataset.w+'%',300))}
+}),{threshold:.15});
+document.querySelectorAll('[data-n],.rv').forEach(el=>io.observe(el));
+
+// 3D tilt
+function tilt(sel,max,persp){document.querySelectorAll(sel).forEach(el=>{
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.transform=`perspective(${persp}px) rotateY(${x*max}deg) rotateX(${-y*max}deg) translateZ(0)`;el.style.setProperty('--mx',(x+.5)*100+'%');el.style.setProperty('--my',(y+.5)*100+'%')});
+ el.addEventListener('pointerleave',()=>{el.style.transform=''})})}
+tilt('.tilt',10,700);tilt('.tilt3',2.2,1600);
+
+// projects
 const P=[
 ["Delivery Insights: Drivers of Delays","Analytics","Real","197K DoorDash orders. Market 1 trails Market 5 by 5.7 pts (p < 0.001); logistic regression separates structural weakness from peak fragility.","Python · SQL · statsmodels · Power BI","https://github.com/SejalKhade/Delivery-Insights-Identifying-Drivers-of-Delays"],
 ["Full-Population Control Testing","Analytics","Synthetic","Tests 6 access controls on all 20,000 requests; a 25-item sample has only a 45.5% chance of finding any exception. Measures Claude's reliability as evidence.","Python · SQL · Claude · Streamlit","https://github.com/SejalKhade/Full-Population-Control-Testing-with-Measured-GenAI-Reliability"],
@@ -255,12 +395,24 @@ const P=[
 ["Guardrailed SQL Assistant","Applied AI","Demo data","Plain-English questions to validated read-only SQL over 750K+ rows. 87.5% on a 40-question benchmark.","LangChain · Claude · Chroma · DuckDB","https://github.com/SejalKhade/guardrailed-sql-assistant"],
 ["Tier Deep","Applied AI","Real","4-agent LangGraph pipeline that maps supplier networks from SEC filings and scores each link on 5 uncertainty signals.","LangGraph · Claude · Streamlit","https://github.com/SejalKhade/tier-deep"],
 ["EnterpriseAI Handoff Kit","Applied AI","Simulated","Monitors a RAG system after handover. Freshness-aware ranking raised precision from 0.62 to 0.89, recall unchanged.","ChromaDB · Python","https://github.com/SejalKhade/EnterpriseAI-Handoff-Kit"],
-["AB Fulfillment & Supply Defect Intelligence","Supply chain","Simulated","5.54M shipments, 9 SQL queries, caught all 3 seeded events with zero false positives; 18 escalations in a 13-sheet Excel report.","DuckDB · SQL · Excel · VBA","https://github.com/SejalKhade/AB-Fulfillment-and-Supply-Defect-Intelligence"]
-];
-const areas=["All",...new Set(P.map(p=>p[1]))],f=document.getElementById("filters"),g=document.getElementById("grid");
-function draw(a){g.innerHTML=P.filter(p=>a=="All"||p[1]==a).map(p=>`<div class="card"><h3>${p[0]}</h3><div><span class="tag">${p[1]}</span><span class="tag s">${p[2]}</span></div><p>${p[3]}</p><div class="stack" style="margin:0 0 10px">${p[4]}</div><div class="links"><a href="${p[5]}">View code →</a></div></div>`).join("");
-f.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.textContent==a))}
-areas.forEach(a=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>draw(a);f.appendChild(b)});draw("All");
+["AB Fulfillment & Supply Defect Intelligence","Supply chain","Simulated","5.54M shipments, 9 SQL queries, caught all 3 seeded events with zero false positives; 18 escalations in a 13-sheet Excel report.","DuckDB · SQL · Excel · VBA","https://github.com/SejalKhade/AB-Fulfillment-and-Supply-Defect-Intelligence"]];
+const areas=["All",...new Set(P.map(p=>p[1]))],f=document.getElementById('filters'),gr=document.getElementById('grid');
+function draw(a){gr.innerHTML=P.filter(p=>a=="All"||p[1]==a).map(p=>`<div class="card glass"><h3>${p[0]}</h3><div style="position:relative"><span class="tag">${p[1].toUpperCase()}</span><span class="tag s">${p[2].toUpperCase()}</span></div><p>${p[3]}</p><div class="stack">${p[4]}</div><div class="links"><a href="${p[5]}">View code →</a></div></div>`).join('');
+ f.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent==a));tilt('.card',7,900)}
+areas.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>draw(a);f.appendChild(b)});draw('All');
+
+// 3D skill sphere
+const skills=['SQL','Python','R','dbt','Snowflake','BigQuery','DuckDB','PySpark','Airflow','Dagster','Prefect','Power BI','Tableau','Looker Studio','Streamlit','Pandera','MLflow','SHAP','statsmodels','scikit-learn','A/B testing','Claude API','LangGraph','RAG','FastAPI','Docker','GitHub Actions','AWS S3','Azure ADF','Excel','VBA','Databricks'];
+const sph=document.getElementById('sphere'),els=[],n=skills.length,R=()=>Math.min(sph.clientWidth,420)/2.9;
+const pts3=skills.map((s,i)=>{const y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),th=i*2.399963;const sp=document.createElement('span');sp.textContent=s;sph.appendChild(sp);els.push(sp);return [Math.cos(th)*r,y,Math.sin(th)*r]});
+let ax=.004,ay=.006,rx=0,ry=0,drag=false,lx=0,ly=0;
+sph.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;sph.style.cursor='grabbing'});addEventListener('pointerup',()=>{drag=false;sph.style.cursor='grab'});
+addEventListener('pointermove',e=>{if(!drag)return;ay=(e.clientX-lx)*.0005;ax=-(e.clientY-ly)*.0005;lx=e.clientX;ly=e.clientY});
+const cols=['#58a6ff','#9d7cff','#ffd166','#e0905a','#2ee59d','#b8c4e0'];
+function spin(){if(!drag){ax*=.985;ay=ay*.985+.0001*.015}rx+=ax+(reduce?0:.0015);ry+=ay+(reduce?0:.003);const cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry),r=R();
+ pts3.forEach((p,i)=>{let [x,y,z]=p;let y1=y*cx-z*sx,z1=y*sx+z*cx;let x2=x*cy+z1*sy,z2=-x*sy+z1*cy;p[0]=x2;p[1]=y1;p[2]=z2;
+  const sc=(z2+2)/3,e=els[i];e.style.transform=`translate(-50%,-50%) translate3d(${x2*r*1.2}px,${y1*r*1.1}px,0) scale(${.65+sc*.7})`;e.style.opacity=.25+sc*.75;e.style.zIndex=Math.round(sc*100);e.style.color=cols[i%cols.length];e.style.textShadow=z2>.3?`0 0 14px ${cols[i%cols.length]}66`:'none'});
+ requestAnimationFrame(spin)}spin();
 </script>
 </body>
 </html>
