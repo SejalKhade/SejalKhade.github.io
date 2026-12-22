@@ -69,6 +69,11 @@ h2.t{font-size:clamp(32px,4.4vw,52px);margin:0 0 10px;line-height:1.08}.sub{colo
 .card .cb{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}.card h3{font-size:15.5px;margin:0 0 6px;line-height:1.25}.card p{font-size:13px;color:var(--mute);margin:0;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:70px}.how div{padding:26px}.how b{display:block;font:600 22px 'Space Grotesk';margin-bottom:6px}.how p{margin:0;color:var(--mute);font-size:15px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.tl{position:relative;margin:22px 0 18px;padding-left:6px}.tl:before{content:"";position:absolute;left:25px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--gold),rgba(255,209,102,.1))}
+.tli{display:flex;gap:14px;align-items:center;margin-bottom:12px;position:relative}.tli .mono{width:40px;height:40px;flex:none;border-radius:12px;background:#0b1224;border:1px solid rgba(255,209,102,.5);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:13px;z-index:1}
+.tli b{font-size:16px}.tli em{display:block;font-style:normal;color:var(--mute);font-size:13px}
+.sk{margin:0 0 10px}.sk h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}.sk span{display:inline-block;margin:0 6px 6px 0;padding:4px 10px;border-radius:999px;font-size:12.5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#dbe3ff}
+.open2{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);color:#e8ecfa;font-size:14.5px}.open2 b{color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
 .bg p{margin:0 0 16px;color:#cbd3ea}.bg b{display:block;color:#fff;font-size:17px}
 #sphere{position:relative;height:420px;perspective:900px;cursor:grab}#sphere span{position:absolute;left:50%;top:50%;font:600 15px 'Space Grotesk';white-space:nowrap;will-change:transform,opacity;padding:2px 8px;border-radius:8px}
 .cta{padding:56px 34px;text-align:center;width:100%}.cta h2{font-size:clamp(30px,4vw,46px);margin:0 0 12px}.cta p{color:var(--mute);margin:0 auto 26px;max-width:560px}
@@ -133,7 +138,7 @@ footer{padding:34px 0 50px;color:#6f7b9c;font-size:13.5px;text-align:center}
   <div class="role" id="role"></div>
   <p class="lead">M.S. Data Science, UT Arlington. Open any project below and you land on its real output: the live app, the dashboard, the run log and the measured results.</p>
   <div class="btns"><a class="p" href="#work">Open the projects</a><a href="https://www.linkedin.com/in/sejallk/">LinkedIn</a><a href="https://github.com/SejalKhade">GitHub</a></div>
-  <div class="meta"><span>📍 Fremont, CA · open to relocate across the US</span><span>🎯 Data Engineer · Analytics Engineer · Data Analyst · Applied AI</span><span style="color:var(--gold)">🚀 Most excited by early-stage startups and ⚡ EV / electrification companies</span></div>
+  <div class="meta"><span>📍 Fremont, CA · open to relocate across the US</span><span>🎯 Data / Business Analyst · Data Engineer · AI Engineer · Founding Engineer · Supply Chain Analyst</span><span style="color:var(--gold)">🚀 Open to startups and growth teams in any industry</span></div>
   <div class="stats">
     <div class="stat tilt"><b data-n="3.44" data-d="2" data-s="M">0</b><span>utility-storm records in a medallion pipeline</span></div>
     <div class="stat tilt"><b data-n="64" data-s="K">0</b><span>customers in a randomized email test</span></div>
@@ -162,10 +167,18 @@ footer{padding:34px 0 50px;color:#6f7b9c;font-size:13.5px;text-align:center}
   <div class="two">
     <div class="bg glass" style="padding:34px">
       <h2 class="t">Background</h2>
-      <p style="margin-top:20px"><b>M.S. Data Science, University of Texas at Arlington</b>May 2026</p>
-      <p><b>Work experience</b>ETLHive · PHN Technology · SEAR Labs, UT Arlington</p>
-      <p><b>What I am looking for</b>Early-stage startups and EV / electrification companies, where one person owns the pipeline, the model and the dashboard. My grid, solar, EV-gap and battery-QC projects are in the ⚡ EV &amp; Energy filter.</p>
-      <p style="color:var(--mute);font-size:14px">Drag the sphere: the tools I use in the projects.</p>
+      <div class="tl">
+        <div class="tli"><span class="mono">UT</span><div><b>M.S. Data Science</b><em>University of Texas at Arlington · May 2026</em></div></div>
+        <div class="tli"><span class="mono">SL</span><div><b>SEAR Labs</b><em>UT Arlington</em></div></div>
+        <div class="tli"><span class="mono">PH</span><div><b>PHN Technology</b></div></div>
+        <div class="tli"><span class="mono">ET</span><div><b>ETLHive</b></div></div>
+      </div>
+      <div class="sk"><h4>Languages &amp; data</h4><span>Python</span><span>SQL</span><span>PySpark</span><span>Snowflake</span><span>dbt</span><span>Airflow</span><span>DuckDB</span></div>
+      <div class="sk"><h4>Analytics &amp; BI</h4><span>Tableau</span><span>Power BI</span><span>A/B testing</span><span>Causal inference</span><span>Excel</span></div>
+      <div class="sk"><h4>ML &amp; AI</h4><span>scikit-learn</span><span>statsmodels</span><span>SHAP</span><span>MLflow</span><span>LLM agents</span><span>Evals</span></div>
+      <div class="sk"><h4>Cloud &amp; delivery</h4><span>AWS S3/Athena</span><span>Streamlit</span><span>Docker</span><span>FastAPI</span><span>Git</span></div>
+      <div class="open2"><b>Open to</b>Data / Business Analyst · Data Engineer · AI Engineer · Founding Engineer · Supply Chain Analyst, at startups and growth teams anywhere in the US.</div>
+      <p style="color:var(--mute);font-size:14px;margin:14px 0 0">Drag the sphere: the tools I use in the projects.</p>
     </div>
     <div id="sphere"></div>
   </div>
@@ -175,7 +188,7 @@ footer{padding:34px 0 50px;color:#6f7b9c;font-size:13.5px;text-align:center}
   <div class="eyebrow" style="color:var(--c1)"><i style="background:var(--c1)"></i>Stage 03 · Dashboard</div>
   <div class="cta glass rv">
     <h2>Hiring for a data role?</h2>
-    <p>I'm open to Data Engineer, Analytics Engineer, Data Analyst and Applied AI roles anywhere in the US, and I'm especially interested in startups and EV companies.</p>
+    <p>I'm open to Data / Business Analyst, Data Engineer, AI Engineer, Founding Engineer and Supply Chain Analyst roles anywhere in the US, at startups and growth teams in any industry.</p>
     <div class="btns"><a class="p" href="https://www.linkedin.com/in/sejallk/">Message me on LinkedIn</a><a href="https://github.com/SejalKhade">See the code</a></div>
   </div>
 </div></section>
@@ -267,7 +280,7 @@ function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;ta
  let idx=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)idx=i});sn.forEach((a,i)=>a.classList.toggle('on',i==idx))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const glow=document.getElementById('glow');addEventListener('pointermove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'});
-const roles=['Data Engineer','Analytics Engineer','Applied AI Builder','Experiment Analyst'];let ri=0,ci=0,del=false;const rEl=document.getElementById('role');
+const roles=['Data Analyst','Business Analyst','Data Engineer','AI Engineer','Founding Engineer','Supply Chain Analyst'];let ri=0,ci=0,del=false;const rEl=document.getElementById('role');
 (function type(){const w=roles[ri];ci+=del?-1:1;rEl.textContent=w.slice(0,ci);let d=del?35:70;if(!del&&ci==w.length){del=true;d=1400}else if(del&&ci==0){del=false;ri=(ri+1)%roles.length;d=300}setTimeout(type,reduce?9e9:d)})();
 if(reduce)rEl.textContent=roles[0];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
@@ -281,12 +294,12 @@ tilt(document,'.tilt',10,700);
 
 /* ---------- project cards ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const badges=p=>`${p.live||p.liveExternal?'<span class="tag live">live</span>':''}${p.ev?'<span class="tag ev">⚡ EV &amp; energy</span>':''}<span class="tag s">${esc(p.d)}</span>`;
+const badges=p=>`${p.live||p.liveExternal?'<span class="tag live">live</span>':''}<span class="tag s">${esc(p.d)}</span>`;
 const thumb=p=>p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:`<div class="cover"><b>${esc(p.kpi[0][0])}</b><span>${esc(p.kpi[0][1])}</span></div>`;
 const featEl=document.getElementById('feat');
 featEl.innerHTML=P.filter(p=>p.feat).map(p=>`<article class="fc glass" data-id="${p.id}"><div class="thumb">${thumb(p)}<div class="tags">${badges(p)}</div></div><div class="fb"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p><span class="open">View output →</span></div></article>`).join('');
-const areas=['All','⚡ EV & Energy',...new Set(P.map(p=>p.a))],fil=document.getElementById('filters'),gr=document.getElementById('grid');
-function draw(a){gr.innerHTML=P.filter(p=>a=='All'||(a.startsWith('⚡')?p.ev:p.a==a)).map(p=>`<article class="card glass" data-id="${p.id}"><div class="thumb">${thumb(p)}<div class="tags">${badges(p)}</div></div><div class="cb"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p></div></article>`).join('');
+const RL={analyst:'Data / Business Analyst',de:'Data Engineer',ai:'AI Engineer',founding:'Founding Engineer',sc:'Supply Chain'},areas=['All',...Object.values(RL)],fil=document.getElementById('filters'),gr=document.getElementById('grid');
+function draw(a){gr.innerHTML=P.filter(p=>a=='All'||p.roles.some(r=>RL[r]==a)).map(p=>`<article class="card glass" data-id="${p.id}"><div class="thumb">${thumb(p)}<div class="tags">${badges(p)}</div></div><div class="cb"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p></div></article>`).join('');
  fil.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent==a));tilt(gr,'.card',6,900);bindOpen(gr)}
 areas.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>draw(a);fil.appendChild(b)});
 function bindOpen(root){root.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>openP(c.dataset.id))}

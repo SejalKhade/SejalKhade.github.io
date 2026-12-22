@@ -2,7 +2,7 @@
 const GH = "https://github.com/SejalKhade/";
 export const PROJECTS = [
 {
- id:"outage", ev:1, feat:1, t:"Power Outage Risk Pipeline", a:"Data engineering", d:"Real", cover:"assets/outage_live.jpg",
+ id:"outage", roles:["de", "founding"], feat:1, t:"Power Outage Risk Pipeline", a:"Data engineering", d:"Real", cover:"assets/outage_live.jpg",
  tag:"Which US utilities are most at risk when storms hit? EIA-861 + NOAA Storm Events through a medallion pipeline to a live dashboard and API.",
  kpi:[["3.44M","records processed"],["1,677","utilities scored"],["336","high-risk utilities (20%)"],["28","MLflow experiments"]],
  q:"Which US electric utilities are most likely to have poor reliability when storms hit?",
@@ -15,19 +15,7 @@ export const PROJECTS = [
  stack:"PySpark · dbt · Airflow · Prefect · MLflow · SHAP · FastAPI · Docker · AWS S3/Athena · Azure Data Factory · Fabric"
 },
 {
- id:"hsr", ev:1, feat:1, t:"Texas HSR + Robotaxi Cost Analysis", a:"Data engineering", d:"Real", cover:"assets/hsr_live.jpg",
- tag:"Cost, emissions and demand of high-speed rail with robotaxi first and last mile on Texas corridors. 7 government datasets, 1,000-run Monte Carlo.",
- kpi:[["1.82M","riders per year"],["87,087 t","CO₂ avoided per year"],["$118.3M","annual revenue"],["1.8 hrs","saved vs driving"]],
- q:"What do cost, emissions and demand look like if high-speed rail is paired with robotaxi first and last mile?",
- b:"A pipeline joining 7 public datasets (TxDOT, BTS, ERCOT, EPA, Census) with Pandera validation, a DuckDB model, 3 adoption scenarios and a 1,000-run Monte Carlo, served in Streamlit. 29 tests.",
- r:"An interactive decision tool. The KPIs shown are the Medium adoption scenario: choose a scenario and routes and everything recomputes.",
- shots:[["assets/hsr_live.jpg","Live app: KPIs for the Medium adoption scenario and the corridor map"]],
- live:"https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/?embed=true", code:GH+"Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis",
- note:"Scenario outputs are model estimates, not forecasts.",
- stack:"DuckDB · Pandera · Monte Carlo · Streamlit · GitHub Actions"
-},
-{
- id:"email", feat:1, t:"Email Campaign Incrementality", a:"Analytics", d:"Real", cover:"assets/email_lift.jpg",
+ id:"email", roles:["analyst"], feat:1, t:"Email Campaign Incrementality", a:"Analytics", d:"Real", cover:"assets/email_lift.jpg",
  tag:"Did two email campaigns cause purchases or reach people who would have bought anyway? A randomized test of 64,000 customers.",
  kpi:[["+7.7 pts","men's email visit lift (+72%)"],["+4.5 pts","women's email visit lift (+43%)"],["$770","incremental revenue per 1,000 emails"],["−45% sends","keeps 89% of the lift"]],
  q:"Did two email campaigns cause purchases, or reach people who would have bought anyway?",
@@ -39,7 +27,7 @@ export const PROJECTS = [
  stack:"SQL · Python · R · statsmodels · DuckDB · AWS Athena"
 },
 {
- id:"controltest", feat:1, t:"Full-Population Control Testing", a:"Analytics", d:"Synthetic", cover:"assets/controltest_out.jpg",
+ id:"controltest", roles:["analyst", "ai"], feat:1, t:"Full-Population Control Testing", a:"Analytics", d:"Synthetic", cover:"assets/controltest_out.jpg",
  tag:"Test every access request instead of a sample, and measure how often a sample would have missed the problem.",
  kpi:[["20,000","requests tested (100%)"],["480","with an exception (2.40%)"],["45.5%","chance a 25-item sample finds any"],["1 of 150","approvers flagged at 5% FDR"]],
  q:"What does a traditional audit sample miss, and who is behind the exceptions?",
@@ -52,7 +40,7 @@ export const PROJECTS = [
  stack:"Python · SQL · Claude · Streamlit"
 },
 {
- id:"orchestrator", feat:1, t:"Shipment Agent Orchestrator", a:"Applied AI", d:"Simulated", cover:null,
+ id:"orchestrator", roles:["ai", "founding", "sc"], feat:1, t:"Shipment Agent Orchestrator", a:"Applied AI", d:"Simulated", cover:null,
  tag:"Keeps parallel AI agents reliable when calls time out, carriers decline or the process crashes. Retries, crash-safe state, human escalation.",
  kpi:[["33% → 99%","shipments delivered"],["198 / 200","delivered with retries"],["2","escalated to a human"],["7 / 7","tests passing"]],
  q:"When many AI agents run in parallel, calls time out, carriers decline and processes crash. How do you stop work being lost?",
@@ -73,7 +61,7 @@ $ python -m pytest -q
  stack:"Python · asyncio · SQLite · pytest"
 },
 {
- id:"agentguard", feat:1, t:"AgentGuard", a:"Applied AI", d:"Simulated", cover:"assets/agentguard_out.jpg",
+ id:"agentguard", roles:["ai", "founding"], feat:1, t:"AgentGuard", a:"Applied AI", d:"Simulated", cover:"assets/agentguard_out.jpg",
  tag:"Scores every AI agent tool call by blast radius before it runs and gates destructive ones behind human approval.",
  kpi:[["4","blast-radius tiers"],["3 of 6","sample actions blocked or pending"],["72","tests, ~99% coverage"],["No API call","for read-only actions"]],
  q:"How do you stop an AI agent from deleting a production environment because nothing classified the risk first?",
@@ -85,7 +73,41 @@ $ python -m pytest -q
  stack:"FastAPI · Claude · Streamlit · Docker · GitHub Actions"
 },
 {
- id:"recon", t:"Recon Sentry", a:"Data engineering", d:"Synthetic", cover:null,
+ id:"ab", roles:["sc", "analyst"], feat:1, t:"Fulfillment & Supply Defect Intelligence", a:"Supply chain", d:"Simulated", cover:"assets/ab_out.jpg",
+ tag:"Finds where fulfillment, inventory and suppliers go wrong, ranks causes and turns them into an owned escalation list and an Excel report.",
+ kpi:[["5.54M","simulated shipments"],["3 of 3","seeded events found, 0 false positives"],["18","prioritized escalations"],["69","tests"]],
+ q:"Where are fulfillment, inventory and suppliers going wrong, and who owns the fix?",
+ b:"9 SQL queries on DuckDB, anomaly detection against a same-weekday baseline, contribution analysis, supplier OTIF, safety stock and reorder points, a scored escalation queue and a 13-sheet Excel report with real VBA macros.",
+ r:"Detection found all 3 seeded events with zero false positives. The live dashboard shows overall defect rate, open P1s, OTIF and fill rate.",
+ shots:[["assets/ab_out.jpg","Live app after clicking Run analysis: defect rate by node, weekly trend, Pareto, anomalies"]],
+ live:"https://ab-fulfillment-and-supply-defect-intelligence-etfnx89oepymfmwy.streamlit.app/?embed=true", code:GH+"AB-Fulfillment-and-Supply-Defect-Intelligence",
+ note:"All data is simulated, with seeded problems so the tests can prove detection works.",
+ stack:"DuckDB · SQL · pandas · Excel · VBA · Streamlit · pytest"
+},
+{
+ id:"hsr", roles:["de", "analyst"], t:"Texas HSR + Robotaxi Cost Analysis", a:"Data engineering", d:"Real", cover:"assets/hsr_live.jpg",
+ tag:"Cost, emissions and demand of high-speed rail with robotaxi first and last mile on Texas corridors. 7 government datasets, 1,000-run Monte Carlo.",
+ kpi:[["1.82M","riders per year"],["87,087 t","CO₂ avoided per year"],["$118.3M","annual revenue"],["1.8 hrs","saved vs driving"]],
+ q:"What do cost, emissions and demand look like if high-speed rail is paired with robotaxi first and last mile?",
+ b:"A pipeline joining 7 public datasets (TxDOT, BTS, ERCOT, EPA, Census) with Pandera validation, a DuckDB model, 3 adoption scenarios and a 1,000-run Monte Carlo, served in Streamlit. 29 tests.",
+ r:"An interactive decision tool. The KPIs shown are the Medium adoption scenario: choose a scenario and routes and everything recomputes.",
+ shots:[["assets/hsr_live.jpg","Live app: KPIs for the Medium adoption scenario and the corridor map"]],
+ live:"https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/?embed=true", code:GH+"Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis",
+ note:"Scenario outputs are model estimates, not forecasts.",
+ stack:"DuckDB · Pandera · Monte Carlo · Streamlit · GitHub Actions"
+},
+{
+ id:"delivery", roles:["analyst", "sc"], t:"Delivery Delay Drivers", a:"Analytics", d:"Real", cover:"assets/delivery.jpg",
+ tag:"Why is on-time delivery weaker in some markets? 197K DoorDash orders, logistic regression and a KPI tree.",
+ kpi:[["197,428","orders analyzed"],["5.7 pts","Market 1 vs Market 5 gap"],["p < 0.001","significance"],["OR ≈ 0.50","Market 1 at zero busyness"]],
+ q:"What drives delivery delays across markets?",
+ b:"Notebook analysis of 197,428 orders: delay distributions, market comparison, logistic regression with busyness interaction, KPI tree and a Power BI dashboard.",
+ r:"Market 1 is structurally weak, while Market 5 is fragile only at peaks, so they need different interventions.",
+ shots:[["assets/delivery.jpg","Distribution of delays with the 15 and 30 minute thresholds"],["assets/delivery_2.jpg","Notebook output 2"],["assets/delivery_3.jpg","Notebook output 3"],["assets/delivery_4.jpg","Notebook output 4"],["assets/delivery_5.jpg","Notebook output 5"],["assets/delivery_6.jpg","Notebook output 6"],["assets/delivery_7.jpg","Notebook output 7"]],
+ code:GH+"Delivery-Insights-Identifying-Drivers-of-Delays", stack:"Python · SQL · statsmodels · Power BI"
+},
+{
+ id:"recon", roles:["de", "analyst"], t:"Recon Sentry", a:"Data engineering", d:"Synthetic", cover:null,
  tag:"dbt reconciliation pipeline that finds 7 types of financial break across merchants, claims and servicer reimbursements.",
  kpi:[["64 / 64","dbt build steps passed on Snowflake"],["48","automated data tests"],["7","break types detected"],["18.6 s","full build time"]],
  q:"Money moves between merchants, a platform and servicers, and the ledgers rarely agree. Where are the breaks?",
@@ -104,88 +126,7 @@ Break types: orphan_contract · timing_break · amount_break · orphan_claim
  stack:"dbt · Snowflake · DuckDB · Prefect · Streamlit · GitHub Actions"
 },
 {
- id:"dfw", ev:1, t:"DFW Rooftop Solar & Grid Readiness", a:"Data engineering", d:"Real", cover:"assets/dfw_dashboard.jpg",
- tag:"Which commercial buildings are the highest-ROI targets for solar? 8,612 buildings scored across 11 DFW counties.",
- kpi:[["8,612","commercial buildings"],["11","DFW counties"],["15.71M MWh","estimated yearly potential"],["$19.56B","estimated install cost"]],
- q:"Which DFW commercial buildings are the highest-ROI targets for solar investment?",
- b:"A geospatial pipeline scoring buildings on a weighted model (50% generation potential, 30% household reach, 20% EV gap), combining Census ACS5, NREL and OpenStreetMap, with a Power BI dashboard and Folium maps.",
- r:"A ranked target list and maps showing where generation potential and EV charging gaps overlap.",
- shots:[["assets/dfw_dashboard.jpg","Power BI dashboard (full view)"],["assets/dfw_filtered.jpg","Power BI dashboard with filters applied"],["assets/dfw_map_dallas.jpg","Map: urban Dallas buildings"],["assets/dfw_ev_gap.jpg","Map: EV service gap"],["assets/dfw_percapita.jpg","Map: per-capita potential"]],
- code:GH+"DFW-Commercial-Rooftop-Solar-Energy-and-Grid-Readiness-Analysis-",
- stack:"GeoPandas · OSMnx · Folium · Power BI · Census ACS5 · NREL API"
-},
-{
- id:"battery", ev:1, t:"Battery Cell QC Pipeline", a:"Data engineering", d:"Simulated", cover:"assets/battery_dash.jpg",
- tag:"Bronze/Silver/Gold DuckDB pipeline with SPC limits and Isolation Forest, served to a D3.js dashboard.",
- kpi:[["49,500","sensor readings"],["395 / 91 / 14","PASS / REVIEW / FAIL of 500 cells"],["14 of 15","defective-lot cells caught"],["0","healthy cells failed"]],
- q:"Can a pipeline flag a defective production lot without failing healthy cells?",
- b:"Generated 500 cells x 3 stages x 33 cycles, cleaned in Silver with 3-sigma control limits via window functions, then scored in Gold with Isolation Forest plus SPC flags. Served by a Flask API into a D3.js dashboard.",
- r:"14 of the 15 defective-lot cells failed, and no healthy cell did. The one missed cell landed in REVIEW, so it still gets a second look.",
- shots:[["assets/battery_dash.jpg","Dashboard I ran locally from the repo: KPIs, SPC control chart, flagged cells"]],
- code:GH+"battery-cell-qc-pipeline",
- log:`$ python scripts/generate_data.py
-Generated 49,500 sensor readings across 500 cells
-$ python scripts/build_silver_gold.py
-Silver: 49,500 clean rows
-Building Gold layer (Isolation Forest + SPC)...
-Gold: 1,680 anomalies detected
-Cell yield: {'PASS': 395, 'REVIEW': 91, 'FAIL': 14}`,
- note:"Simulated sensor data with a planted defective lot.",
- stack:"DuckDB · scikit-learn · SPC · Flask · D3.js · GitHub Actions"
-},
-{
- id:"moxie", t:"Field Ops KPI Dashboard", a:"Data engineering", d:"Demo data", cover:"assets/moxie_dash.jpg",
- tag:"DuckDB star schema and a 5-endpoint API answering field-service KPIs, with a D3.js dashboard.",
- kpi:[["2,000","jobs"],["89.6%","completion rate"],["28","pytest tests"],["85%","coverage gate in CI"]],
- q:"Can manual Excel joins across field-service tools be replaced by one queryable model?",
- b:"A DuckDB star schema (fact_jobs, fact_routes, dim_technician) with analytical SQL (CTEs, RANK, rolling windows) behind a 5-endpoint Flask API and a D3.js dashboard.",
- r:"Cancellation by ZIP, revenue per mile by technician, scheduling gaps and cancel reasons, all answered from one model.",
- shots:[["assets/moxie_dash.jpg","Dashboard I ran locally from the repo"]], code:GH+"moxie-field-ops-dashboard",
- log:`$ python generate_data.py
-DB built: 2000 jobs, 1792 routes, 20 technicians
-$ python app.py   # http://localhost:5050`,
- note:"Generated demo data.",
- stack:"DuckDB · SQL window functions · Flask · D3.js · pytest · GitHub Actions"
-},
-{
- id:"preflight", t:"Sync Pre-Flight Checker", a:"Applied AI", d:"Simulated", cover:"assets/preflight_out.jpg",
- tag:"Predicts integration sync errors before a sync runs instead of discovering them one failed run at a time.",
- kpi:[["77.4%","precision (pre-flight)"],["100%","recall on 24 issues"],["4 → 1","rounds to a clean sync"],["42 → 0","error messages"]],
- q:"When child records arrive before their parents, they fail with errors that have nothing wrong with the data. Can those be found first?",
- b:"Dependency-ordered pre-flight rules compared against a naive sync simulator, with an optional Claude review of free-text fields. Built from a vendor's public error documentation.",
- r:"The pre-flight plan reaches a clean batch in 1 round instead of 4 and generates no error messages, at 77.4% precision.",
- shots:[["assets/preflight_out.jpg","Live app after clicking Run pipelines"]],
- live:"https://sync-preflight-mki9jwfanjxtryej869b2s.streamlit.app/?embed=true", code:GH+"sync-preflight",
- note:"The app states it plainly: data is simulated, recall of 100% is expected by construction, and this comparison likely overstates the gap. Not affiliated with the vendor.",
- stack:"Python · Streamlit · Claude · simulation"
-},
-{
- id:"nl2sql", t:"Guardrailed SQL Assistant", a:"Applied AI", d:"Demo data", cover:"assets/nl2sql_out.jpg",
- tag:"Plain-English questions to validated, read-only SQL over 790K rows, with guardrails that block unsafe queries.",
- kpi:[["87.5%","35 of 40 benchmark questions correct"],["790,035","rows across 4 tables"],["18","documents in the RAG store"],["4","difficulty tiers tested"]],
- q:"Can non-technical users query a database in plain English without an analyst, and without unsafe SQL?",
- b:"RAG over schema, docs and example queries (Chroma), SQL written by Claude through LangChain, then a guardrail layer that blocks DDL/DML, unknown tables and columns and failed dry-runs before anything touches the database.",
- r:"A 40-question benchmark compares result sets against gold SQL, not just whether queries run: 35 of 40 correct.",
- shots:[["assets/nl2sql_out.jpg","Live app: dataset, schema and knowledge base (queries need an API key)"]],
- live:"https://nl-to-sql-agent-auq9ip5wjmdpquzdoglneu.streamlit.app/?embed=true", code:GH+"guardrailed-sql-assistant",
- table:{h:["Benchmark tier","Questions"],rows:[["Simple","10"],["Medium","15"],["Hard","10"],["Edge","5"]]},
- note:"Running a question calls the Claude API, so the live demo needs a key.",
- stack:"LangChain · Claude · ChromaDB · DuckDB · Streamlit"
-},
-{
- id:"ab", t:"Fulfillment & Supply Defect Intelligence", a:"Supply chain", d:"Simulated", cover:"assets/ab_out.jpg",
- tag:"Finds where fulfillment, inventory and suppliers go wrong, ranks causes and turns them into an owned escalation list and an Excel report.",
- kpi:[["5.54M","simulated shipments"],["3 of 3","seeded events found, 0 false positives"],["18","prioritized escalations"],["69","tests"]],
- q:"Where are fulfillment, inventory and suppliers going wrong, and who owns the fix?",
- b:"9 SQL queries on DuckDB, anomaly detection against a same-weekday baseline, contribution analysis, supplier OTIF, safety stock and reorder points, a scored escalation queue and a 13-sheet Excel report with real VBA macros.",
- r:"Detection found all 3 seeded events with zero false positives. The live dashboard shows overall defect rate, open P1s, OTIF and fill rate.",
- shots:[["assets/ab_out.jpg","Live app after clicking Run analysis: defect rate by node, weekly trend, Pareto, anomalies"]],
- live:"https://ab-fulfillment-and-supply-defect-intelligence-etfnx89oepymfmwy.streamlit.app/?embed=true", code:GH+"AB-Fulfillment-and-Supply-Defect-Intelligence",
- note:"All data is simulated, with seeded problems so the tests can prove detection works.",
- stack:"DuckDB · SQL · pandas · Excel · VBA · Streamlit · pytest"
-},
-{
- id:"construction", t:"Construction Job Cost Pipeline", a:"Data engineering", d:"Demo data", cover:null,
+ id:"construction", roles:["de", "analyst"], t:"Construction Job Cost Pipeline", a:"Data engineering", d:"Demo data", cover:null,
  tag:"PySpark ingest, dbt models and Dagster orchestration where every bad row is quarantined with a reason.",
  kpi:[["204,324","raw cost rows ingested"],["1,847","quarantined with a reason (0.9%)"],["43","data-quality checks per run"],["27","end-to-end tests"]],
  q:"How do you trust cost data when feeds resend duplicates and contain bad rows?",
@@ -198,39 +139,18 @@ $ python app.py   # http://localhost:5050`,
  stack:"PySpark · dbt · Dagster · DuckDB · pytest · GitHub Actions"
 },
 {
- id:"handoff", t:"EnterpriseAI Handoff Kit", a:"Applied AI", d:"Simulated", cover:null,
- tag:"Monitors a RAG system after handover: stale and drifted chunks get discounted, and SHA-256 checks prove when text has changed.",
- kpi:[["0.62 → 0.89","retrieval precision"],["1.00","recall, unchanged"],["0.50 → 0.10","false positive rate"],["+17.9 pts","F1"]],
- q:"After a RAG system is handed over, how do you know retrieval is still good?",
- b:"Freshness-aware ranking over a vector store, drift detection with SHA-256 hashes, and a labelled evaluation: 10 documents, 21 chunks, 18 labelled queries, both columns on real retrieval.",
- r:"Four false positives removed and every true positive kept.",
- shots:[], code:GH+"EnterpriseAI-Handoff-Kit",
- table:{h:["Metric","Without","With freshness ranking"],rows:[["Precision","0.6154","0.8889"],["Recall","1.0000","1.0000"],["F1","0.7619","0.9412"],["False positive rate","0.5000","0.1000"],["Accuracy","0.7222","0.9444"]]},
- note:"Measured on the bundled demo corpus, not on production data.",
- stack:"ChromaDB · Python · Node · SHA-256 drift checks"
+ id:"dfw", roles:["analyst"], t:"DFW Rooftop Solar & Grid Readiness", a:"Data engineering", d:"Real", cover:"assets/dfw_dashboard.jpg",
+ tag:"Which commercial buildings are the highest-ROI targets for solar? 8,612 buildings scored across 11 DFW counties.",
+ kpi:[["8,612","commercial buildings"],["11","DFW counties"],["15.71M MWh","estimated yearly potential"],["$19.56B","estimated install cost"]],
+ q:"Which DFW commercial buildings are the highest-ROI targets for solar investment?",
+ b:"A geospatial pipeline scoring buildings on a weighted model (50% generation potential, 30% household reach, 20% EV gap), combining Census ACS5, NREL and OpenStreetMap, with a Power BI dashboard and Folium maps.",
+ r:"A ranked target list and maps showing where generation potential and EV charging gaps overlap.",
+ shots:[["assets/dfw_dashboard.jpg","Power BI dashboard (full view)"],["assets/dfw_filtered.jpg","Power BI dashboard with filters applied"],["assets/dfw_map_dallas.jpg","Map: urban Dallas buildings"],["assets/dfw_ev_gap.jpg","Map: EV service gap"],["assets/dfw_percapita.jpg","Map: per-capita potential"]],
+ code:GH+"DFW-Commercial-Rooftop-Solar-Energy-and-Grid-Readiness-Analysis-",
+ stack:"GeoPandas · OSMnx · Folium · Power BI · Census ACS5 · NREL API"
 },
 {
- id:"spotify", t:"Spotify Vibe Shift A/B Test", a:"Analytics", d:"Simulated", cover:null,
- tag:"Stratified A/B design for emotionally opposite recommendations, with a skip-rate guardrail that points to a targeted launch.",
- kpi:[["+9.7%","overall engagement lift"],["+11.9%","best segment (moderate comfort zone)"],["0.52","Cohen's d, best segment"],["p < 0.001","significance"]],
- q:"Does recommending emotionally opposite music increase engagement without hurting discovery?",
- b:"A stratified A/B test design with simulated treatment effects, segment-level analysis and guardrail metrics.",
- r:"The overall lift hides big segment differences: launch for the moderate comfort-zone users, not everyone.",
- shots:[], code:GH+"Spotify-Vibe-Shift-A-B-Test-Analysis",
- note:"Treatment effects are simulated by design.", stack:"Python · SciPy · scikit-learn · statsmodels"
-},
-{
- id:"delivery", t:"Delivery Delay Drivers", a:"Analytics", d:"Real", cover:"assets/delivery.jpg",
- tag:"Why is on-time delivery weaker in some markets? 197K DoorDash orders, logistic regression and a KPI tree.",
- kpi:[["197,428","orders analyzed"],["5.7 pts","Market 1 vs Market 5 gap"],["p < 0.001","significance"],["OR ≈ 0.50","Market 1 at zero busyness"]],
- q:"What drives delivery delays across markets?",
- b:"Notebook analysis of 197,428 orders: delay distributions, market comparison, logistic regression with busyness interaction, KPI tree and a Power BI dashboard.",
- r:"Market 1 is structurally weak, while Market 5 is fragile only at peaks, so they need different interventions.",
- shots:[["assets/delivery.jpg","Distribution of delays with the 15 and 30 minute thresholds"],["assets/delivery_2.jpg","Notebook output 2"],["assets/delivery_3.jpg","Notebook output 3"],["assets/delivery_4.jpg","Notebook output 4"],["assets/delivery_5.jpg","Notebook output 5"],["assets/delivery_6.jpg","Notebook output 6"],["assets/delivery_7.jpg","Notebook output 7"]],
- code:GH+"Delivery-Insights-Identifying-Drivers-of-Delays", stack:"Python · SQL · statsmodels · Power BI"
-},
-{
- id:"publisher", t:"Publisher Revenue Intelligence", a:"Analytics", d:"Synthetic", cover:null,
+ id:"publisher", roles:["analyst"], t:"Publisher Revenue Intelligence", a:"Analytics", d:"Synthetic", cover:null,
  tag:"BigQuery, dbt and Looker Studio for ad monetization: RPM trends, fill-rate gaps, channel attribution.",
  kpi:[["2.7×","video RPM vs display"],["+44.9%","Q4 vs Q1 RPM"],["24 of 50","publishers under 80% fill"],["55%","revenue from 5 premium publishers"]],
  q:"Where is publisher revenue being left on the table?",
@@ -238,44 +158,5 @@ $ python app.py   # http://localhost:5050`,
  r:"Video RPM is $13.98 vs $5.24 for display on 15% of impressions. Underfilled publishers represent an estimated $45.7M of unfilled revenue.",
  shots:[], liveExternal:"https://datastudio.google.com/reporting/216bc45d-1a48-4ae0-9763-1ddb2a894cad", code:GH+"publisher-revenue-intelligence",
  note:"Modeled on AdSense and Ad Manager metrics with synthetic data.", stack:"BigQuery · dbt · Looker Studio · Python"
-},
-{
- id:"control", t:"Supply Chain Control Tower", a:"Applied AI", d:"Synthetic", cover:null,
- tag:"SAP MM-structured ERP data with exception triage, anomaly detection and Claude natural-language-to-SQL.",
- kpi:[["820","purchase orders"],["5","rule-based anomaly detectors"],["$1M+","anomalous spend flagged"],["7","dashboard views"]],
- q:"Where should a procurement team investigate first?",
- b:"A synthetic SAP MM dataset (EKKO, EKPO, LFA1, MARA, MSEG, RBKP) in DuckDB, a composite 0-100 risk score, supplier dependency and disruption scenarios, and a Claude-powered NL-to-SQL tab.",
- r:"Five detectors flag more than $1M of anomalous spend across 820 POs, ranked by risk score.",
- shots:[], code:GH+"supply-chain-control-tower", note:"Synthetic data seeded at exact anomaly rates.", stack:"Streamlit · DuckDB · Plotly · Claude · Docker"
-},
-{
- id:"tier", t:"Tier Deep", a:"Applied AI", d:"Real", cover:null,
- tag:"Four-agent LangGraph pipeline that maps a company's supplier network and scores every link on uncertainty.",
- kpi:[["4","agents in the pipeline"],["5","uncertainty signals per supplier link"],["Tesla","runnable demo anchor"],["JSON","audit report export"]],
- q:"How do you map sub-tier suppliers without stating guesses as facts?",
- b:"LangGraph agents that read 10-K filings and SEC EDGAR, a verification agent that checks each claim, and a graph that sorts edges lowest-confidence first with a full agent trace.",
- r:"Weak links, such as an unverified blog rumor, surface first with the reasons they score low.",
- shots:[], code:GH+"tier-deep", stack:"LangGraph · Claude · Streamlit"
-},
-{
- id:"hr", t:"HR Attrition Analytics Dashboard", a:"BI", d:"Public dataset", cover:"assets/hr_dashboard.jpg",
- tag:"Interactive Excel dashboard with pivot tables, slicers and KPI tracking across 1,470 employees.",
- kpi:[["1,470","employees"]],
- q:"Where is attrition concentrated?", b:"Excel pivot tables and slicers feeding a one-page dashboard.", r:"A filterable view of attrition across the workforce.",
- shots:[["assets/hr_dashboard.jpg","Dashboard"]], code:GH+"Excel-HR_Analytics", stack:"Excel · Pivot tables · Slicers"
-},
-{
- id:"customer", t:"Customer & Product Sales Dashboard", a:"BI", d:"Public dataset", cover:"assets/customer_dashboard.jpg",
- tag:"Sales dashboard by customer and product.",
- kpi:[],
- q:"Which customers and products drive sales?", b:"A dashboard summarizing sales by customer and product.", r:"A one-page view for sales decisions.",
- shots:[["assets/customer_dashboard.jpg","Dashboard"]], code:GH+"Customer-Product-Sales-Analysis-Dashboard", stack:"BI dashboard"
-},
-{
- id:"prime", t:"Prime Video Content Dashboard", a:"BI", d:"Public dataset", cover:"assets/prime_dashboard.jpg",
- tag:"Power BI dashboard analysing Amazon Prime Video titles, TV shows and movies from 1920 to 2021.",
- kpi:[["1920–2021","title range"]],
- q:"What does the Prime Video catalogue look like over time?", b:"A Power BI report on titles, shows and movies.", r:"An interactive view of the catalogue by type and year.",
- shots:[["assets/prime_dashboard.jpg","Dashboard"]], code:GH+"Amazon-Prime-Video-Dashboard-using-Power-BI", stack:"Power BI"
 }
 ];
