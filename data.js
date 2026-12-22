@@ -2,7 +2,7 @@
 const GH = "https://github.com/SejalKhade/";
 export const PROJECTS = [
 {
- id:"outage", feat:1, t:"Power Outage Risk Pipeline", a:"Data engineering", d:"Real", cover:"assets/outage_live.jpg",
+ id:"outage", ev:1, feat:1, t:"Power Outage Risk Pipeline", a:"Data engineering", d:"Real", cover:"assets/outage_live.jpg",
  tag:"Which US utilities are most at risk when storms hit? EIA-861 + NOAA Storm Events through a medallion pipeline to a live dashboard and API.",
  kpi:[["3.44M","records processed"],["1,677","utilities scored"],["336","high-risk utilities (20%)"],["28","MLflow experiments"]],
  q:"Which US electric utilities are most likely to have poor reliability when storms hit?",
@@ -15,7 +15,7 @@ export const PROJECTS = [
  stack:"PySpark · dbt · Airflow · Prefect · MLflow · SHAP · FastAPI · Docker · AWS S3/Athena · Azure Data Factory · Fabric"
 },
 {
- id:"hsr", feat:1, t:"Texas HSR + Robotaxi Cost Analysis", a:"Data engineering", d:"Real", cover:"assets/hsr_live.jpg",
+ id:"hsr", ev:1, feat:1, t:"Texas HSR + Robotaxi Cost Analysis", a:"Data engineering", d:"Real", cover:"assets/hsr_live.jpg",
  tag:"Cost, emissions and demand of high-speed rail with robotaxi first and last mile on Texas corridors. 7 government datasets, 1,000-run Monte Carlo.",
  kpi:[["1.82M","riders per year"],["87,087 t","CO₂ avoided per year"],["$118.3M","annual revenue"],["1.8 hrs","saved vs driving"]],
  q:"What do cost, emissions and demand look like if high-speed rail is paired with robotaxi first and last mile?",
@@ -34,7 +34,7 @@ export const PROJECTS = [
  b:"Analysis of 64,000 customers against a no-email holdout on the Hillstrom randomized test. Checked randomization (SRM, covariate balance), then replicated every test in R.",
  r:"Both emails lift visits (p < 0.001). The women's email only works on past women's buyers (+7.3 vs +1.1 pts), so a targeting rule cuts sends 45% and keeps 89% of the lift.",
  shots:[["assets/email_lift.jpg","Incremental visit rate vs the no-email control, with 95% confidence intervals"],["assets/email_targeting.jpg","Women's email lift by customer segment"],["assets/email_athena.jpg","SQL on AWS Athena: the same query on the warehouse"]],
- code:GH+"email-campaign-incrementality",
+ live:"https://sejjjallll-email-campaign-incrementality.static.hf.space/", code:GH+"email-campaign-incrementality",
  table:{h:["Women's email, visit lift","Points"],rows:[["Past women's buyers","+7.3"],["Everyone else","+1.1"]]},
  stack:"SQL · Python · R · statsmodels · DuckDB · AWS Athena"
 },
@@ -104,7 +104,7 @@ Break types: orphan_contract · timing_break · amount_break · orphan_claim
  stack:"dbt · Snowflake · DuckDB · Prefect · Streamlit · GitHub Actions"
 },
 {
- id:"dfw", t:"DFW Rooftop Solar & Grid Readiness", a:"Data engineering", d:"Real", cover:"assets/dfw_dashboard.jpg",
+ id:"dfw", ev:1, t:"DFW Rooftop Solar & Grid Readiness", a:"Data engineering", d:"Real", cover:"assets/dfw_dashboard.jpg",
  tag:"Which commercial buildings are the highest-ROI targets for solar? 8,612 buildings scored across 11 DFW counties.",
  kpi:[["8,612","commercial buildings"],["11","DFW counties"],["15.71M MWh","estimated yearly potential"],["$19.56B","estimated install cost"]],
  q:"Which DFW commercial buildings are the highest-ROI targets for solar investment?",
@@ -115,7 +115,7 @@ Break types: orphan_contract · timing_break · amount_break · orphan_claim
  stack:"GeoPandas · OSMnx · Folium · Power BI · Census ACS5 · NREL API"
 },
 {
- id:"battery", t:"Battery Cell QC Pipeline", a:"Data engineering", d:"Simulated", cover:"assets/battery_dash.jpg",
+ id:"battery", ev:1, t:"Battery Cell QC Pipeline", a:"Data engineering", d:"Simulated", cover:"assets/battery_dash.jpg",
  tag:"Bronze/Silver/Gold DuckDB pipeline with SPC limits and Isolation Forest, served to a D3.js dashboard.",
  kpi:[["49,500","sensor readings"],["395 / 91 / 14","PASS / REVIEW / FAIL of 500 cells"],["14 of 15","defective-lot cells caught"],["0","healthy cells failed"]],
  q:"Can a pipeline flag a defective production lot without failing healthy cells?",

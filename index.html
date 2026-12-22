@@ -47,7 +47,7 @@ section{min-height:100vh;display:flex;align-items:center;padding:110px 0}section
 h2.t{font-size:clamp(32px,4.4vw,52px);margin:0 0 10px;line-height:1.08}.sub{color:var(--mute);margin:0 0 30px;max-width:700px;font-size:17px}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .tag{display:inline-block;font:600 11px 'JetBrains Mono';letter-spacing:.05em;padding:4px 11px;border-radius:99px;background:rgba(88,166,255,.14);color:var(--c1);margin:0 6px 4px 0;border:1px solid rgba(88,166,255,.25);text-transform:uppercase}.tag.s{background:rgba(255,255,255,.06);color:var(--mute);border-color:var(--line)}
-.tag.live{background:rgba(46,229,157,.14);color:var(--good);border-color:rgba(46,229,157,.35)}.tag.live:before{content:"● ";animation:b 1.4s infinite}
+.tag.ev{background:rgba(255,209,102,.16);color:var(--gold);border-color:rgba(255,209,102,.4)}.tag.live{background:rgba(46,229,157,.14);color:var(--good);border-color:rgba(46,229,157,.35)}.tag.live:before{content:"● ";animation:b 1.4s infinite}
 .hint{display:flex;align-items:center;gap:10px;color:var(--gold);font:500 13px 'JetBrains Mono';margin-bottom:22px}
 .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:56px}
 .fc{overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s ease-out,border-color .2s;position:relative}
@@ -55,7 +55,7 @@ h2.t{font-size:clamp(32px,4.4vw,52px);margin:0 0 10px;line-height:1.08}.sub{colo
 .thumb{position:relative;height:190px;overflow:hidden;background:#0a101e;border-bottom:1px solid var(--line)}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .6s}
 .fc:hover .thumb img,.card:hover .thumb img{transform:scale(1.06)}
-.thumb .tags{position:absolute;left:10px;top:10px}.thumb .tags .tag{background:rgba(6,10,20,.88);backdrop-filter:blur(6px)}.thumb .tags .tag.live{background:rgba(6,30,22,.9)}
+.thumb .tags{position:absolute;left:10px;top:10px}.thumb .tags .tag{background:rgba(6,10,20,.88);backdrop-filter:blur(6px)}.thumb .tags .tag.ev{background:rgba(255,209,102,.16);color:var(--gold);border-color:rgba(255,209,102,.4)}.tag.live{background:rgba(6,30,22,.9)}
 .cover{height:100%;display:flex;flex-direction:column;justify-content:center;padding:22px;background:radial-gradient(400px 200px at 80% 0%,rgba(157,124,255,.35),transparent),radial-gradient(300px 200px at 0% 100%,rgba(88,166,255,.3),transparent),#0c1327}
 .cover b{font:700 40px/1.05 'Space Grotesk';background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}.cover span{color:var(--mute);font-size:13.5px;margin-top:6px}
 .fc .fb{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
@@ -133,7 +133,7 @@ footer{padding:34px 0 50px;color:#6f7b9c;font-size:13.5px;text-align:center}
   <div class="role" id="role"></div>
   <p class="lead">M.S. Data Science, UT Arlington. Open any project below and you land on its real output: the live app, the dashboard, the run log and the measured results.</p>
   <div class="btns"><a class="p" href="#work">Open the projects</a><a href="https://www.linkedin.com/in/sejallk/">LinkedIn</a><a href="https://github.com/SejalKhade">GitHub</a></div>
-  <div class="meta"><span>📍 Fremont, CA · open to relocate across the US</span><span>🎯 Data Engineer · Analytics Engineer · Data Analyst · Applied AI</span></div>
+  <div class="meta"><span>📍 Fremont, CA · open to relocate across the US</span><span>🎯 Data Engineer · Analytics Engineer · Data Analyst · Applied AI</span><span style="color:var(--gold)">🚀 Most excited by early-stage startups and ⚡ EV / electrification companies</span></div>
   <div class="stats">
     <div class="stat tilt"><b data-n="3.44" data-d="2" data-s="M">0</b><span>utility-storm records in a medallion pipeline</span></div>
     <div class="stat tilt"><b data-n="64" data-s="K">0</b><span>customers in a randomized email test</span></div>
@@ -163,8 +163,8 @@ footer{padding:34px 0 50px;color:#6f7b9c;font-size:13.5px;text-align:center}
     <div class="bg glass" style="padding:34px">
       <h2 class="t">Background</h2>
       <p style="margin-top:20px"><b>M.S. Data Science, University of Texas at Arlington</b>May 2026</p>
-      <p><b>PHN Technology</b>Analyzed 502K+ UPI payment transactions across 7 apps, found 17K+ suspected-fraud flags, and automated reporting that saved about 10 hours a week, with Excel and Tableau dashboards.</p>
-      <p><b>SEAR Labs, UT Arlington</b>Research on rooftop solar potential for 8,612 commercial buildings across 11 DFW counties, using geospatial analysis and Power BI.</p>
+      <p><b>Work experience</b>ETLHive · PHN Technology · SEAR Labs, UT Arlington</p>
+      <p><b>What I am looking for</b>Early-stage startups and EV / electrification companies, where one person owns the pipeline, the model and the dashboard. My grid, solar, EV-gap and battery-QC projects are in the ⚡ EV &amp; Energy filter.</p>
       <p style="color:var(--mute);font-size:14px">Drag the sphere: the tools I use in the projects.</p>
     </div>
     <div id="sphere"></div>
@@ -175,7 +175,7 @@ footer{padding:34px 0 50px;color:#6f7b9c;font-size:13.5px;text-align:center}
   <div class="eyebrow" style="color:var(--c1)"><i style="background:var(--c1)"></i>Stage 03 · Dashboard</div>
   <div class="cta glass rv">
     <h2>Hiring for a data role?</h2>
-    <p>I'm open to Data Engineer, Analytics Engineer, Data Analyst and Applied AI roles anywhere in the US.</p>
+    <p>I'm open to Data Engineer, Analytics Engineer, Data Analyst and Applied AI roles anywhere in the US, and I'm especially interested in startups and EV companies.</p>
     <div class="btns"><a class="p" href="https://www.linkedin.com/in/sejallk/">Message me on LinkedIn</a><a href="https://github.com/SejalKhade">See the code</a></div>
   </div>
 </div></section>
@@ -281,12 +281,12 @@ tilt(document,'.tilt',10,700);
 
 /* ---------- project cards ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const badges=p=>`${p.live||p.liveExternal?'<span class="tag live">live</span>':''}<span class="tag s">${esc(p.d)}</span>`;
+const badges=p=>`${p.live||p.liveExternal?'<span class="tag live">live</span>':''}${p.ev?'<span class="tag ev">⚡ EV &amp; energy</span>':''}<span class="tag s">${esc(p.d)}</span>`;
 const thumb=p=>p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:`<div class="cover"><b>${esc(p.kpi[0][0])}</b><span>${esc(p.kpi[0][1])}</span></div>`;
 const featEl=document.getElementById('feat');
 featEl.innerHTML=P.filter(p=>p.feat).map(p=>`<article class="fc glass" data-id="${p.id}"><div class="thumb">${thumb(p)}<div class="tags">${badges(p)}</div></div><div class="fb"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p><span class="open">View output →</span></div></article>`).join('');
-const areas=['All',...new Set(P.map(p=>p.a))],fil=document.getElementById('filters'),gr=document.getElementById('grid');
-function draw(a){gr.innerHTML=P.filter(p=>a=='All'||p.a==a).map(p=>`<article class="card glass" data-id="${p.id}"><div class="thumb">${thumb(p)}<div class="tags">${badges(p)}</div></div><div class="cb"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p></div></article>`).join('');
+const areas=['All','⚡ EV & Energy',...new Set(P.map(p=>p.a))],fil=document.getElementById('filters'),gr=document.getElementById('grid');
+function draw(a){gr.innerHTML=P.filter(p=>a=='All'||(a.startsWith('⚡')?p.ev:p.a==a)).map(p=>`<article class="card glass" data-id="${p.id}"><div class="thumb">${thumb(p)}<div class="tags">${badges(p)}</div></div><div class="cb"><h3>${esc(p.t)}</h3><p>${esc(p.tag)}</p></div></article>`).join('');
  fil.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.textContent==a));tilt(gr,'.card',6,900);bindOpen(gr)}
 areas.forEach(a=>{const b=document.createElement('button');b.textContent=a;b.onclick=()=>draw(a);fil.appendChild(b)});
 function bindOpen(root){root.querySelectorAll('[data-id]').forEach(c=>c.onclick=()=>openP(c.dataset.id))}
