@@ -4,148 +4,239 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sejal Khade | Data & Analytics Engineer</title>
-<meta name="description" content="Portfolio of Sejal Khade: data pipelines, experimentation and applied AI projects with measured results.">
+<meta name="description" content="Data and analytics engineer. Pipelines, experiments and applied AI projects with measured results, live dashboards and open code.">
+<meta property="og:title" content="Sejal Khade | Data & Analytics Engineer">
+<meta property="og:description" content="Pipelines, experiments and applied AI with measured results.">
 <style>
-:root{--bg:#fafaf8;--ink:#17181c;--mute:#5b5f6a;--line:#e4e4df;--card:#fff;--acc:#1f4fd8;--acc-soft:#e9efff}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+:root{--navy:#0b1220;--navy2:#121c33;--ink:#141821;--mute:#5a6070;--line:#e3e5ea;--bg:#f6f7f9;--card:#fff;--acc:#2f6bff;--acc2:#7c5cff;--good:#12a46b;--bad:#e5484d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 Inter,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;background:rgba(250,250,248,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-nav b{font-weight:650}nav a{margin-left:20px;color:var(--ink);font-size:14.5px}
-header.hero{padding:72px 0 40px}
-h1{font-size:44px;line-height:1.12;margin:0 0 14px;letter-spacing:-.02em}
-.lead{font-size:19px;color:var(--mute);max-width:700px;margin:0 0 22px}
-.btns a{display:inline-block;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);color:var(--ink);margin:0 10px 10px 0;font-weight:600;font-size:15px}
-.btns a.p{background:var(--ink);color:#fff}
-.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:6px;color:var(--mute);font-size:14.5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0 8px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.stat b{display:block;font-size:26px;letter-spacing:-.01em}.stat span{font-size:13.5px;color:var(--mute)}
-section{padding:46px 0;border-top:1px solid var(--line)}
-h2{font-size:26px;margin:0 0 6px;letter-spacing:-.01em}
-.sub{color:var(--mute);margin:0 0 26px}
-.case{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:20px}
-.case h3{margin:0 0 4px;font-size:21px}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--acc-soft);color:var(--acc);margin-right:6px}
-.tag.s{background:#f1f1ec;color:var(--mute)}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:16px 0}
-.cols h4{margin:0 0 4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
-.cols p{margin:0;font-size:15px}
-.stack{font-size:13.5px;color:var(--mute);margin:6px 0 12px}
-.links a{margin-right:18px;font-weight:600;font-size:15px}
-.filters{margin-bottom:18px}
-.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;margin:0 8px 8px 0;cursor:pointer}
-.filters button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:10;background:rgba(11,18,32,.92);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+nav b{color:#fff;font-weight:700}nav a{color:#c9d3ea;margin-left:22px;font-size:14.5px}nav a:hover{color:#fff;text-decoration:none}
+.hero{background:radial-gradient(900px 400px at 85% -10%,rgba(124,92,255,.35),transparent),radial-gradient(700px 400px at 0% 0%,rgba(47,107,255,.35),transparent),var(--navy);color:#fff;padding:84px 0 64px}
+.hero h1{font-size:50px;line-height:1.08;margin:0 0 18px;letter-spacing:-.025em;max-width:820px}
+.hero h1 span{background:linear-gradient(90deg,#7fa6ff,#b49cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:19px;color:#b9c4de;max-width:680px;margin:0 0 26px}
+.btns a{display:inline-block;padding:11px 20px;border-radius:9px;font-weight:600;font-size:15px;margin:0 10px 10px 0;border:1px solid #3a4666;color:#fff}
+.btns a.p{background:var(--acc);border-color:var(--acc)}.btns a:hover{text-decoration:none;filter:brightness(1.1)}
+.meta{color:#93a0bf;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 22px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:38px}
+.stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.02em}.stat span{font-size:13.5px;color:#a9b5d1}
+section{padding:60px 0}section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:30px;letter-spacing:-.02em;margin:0 0 6px}.sub{color:var(--mute);margin:0 0 30px;max-width:720px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:28px;box-shadow:0 1px 2px rgba(10,20,40,.04)}
+.case .top{display:grid;grid-template-columns:1.05fr 1fr}
+.case .shot{background:#0f1626;display:block;position:relative;min-height:340px}.case .shot a{position:absolute;inset:0}
+.case .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.case .body{padding:26px 28px}
+.case h3{font-size:23px;margin:8px 0 4px;letter-spacing:-.01em}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:3px 10px;border-radius:99px;background:#e8efff;color:var(--acc);margin-right:6px}.tag.s{background:#eef0f3;color:var(--mute)}
+.ps{display:grid;gap:10px;margin:14px 0}.ps h4{margin:0;font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}.ps p{margin:2px 0 0;font-size:15px}
+.stack{font-size:13px;color:var(--mute);margin:10px 0}
+.links a{margin-right:18px;font-weight:650;font-size:15px}
+.viz{padding:22px 28px 26px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:34px;background:#fbfbfd}
+.viz h5{margin:0 0 12px;font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar i{display:block;height:20px;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.bar i.r{background:var(--bad)}.bar i.g{background:var(--good)}.bar i.m{background:#aab2c5}
+.bar b{text-align:right}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow div{font-size:13px;font-weight:600;padding:8px 12px;border-radius:9px;background:#fff;border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,.03)}
+.flow div.b{background:#f6e7d8;border-color:#e8cfb4}.flow div.s{background:#e6eaf0}.flow div.gd{background:#fff3c8;border-color:#ecd98a}.flow div.o{background:#e8efff;border-color:#c7d7ff}
+.flow em{font-style:normal;color:#9aa1b3}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;padding:7px 15px;border-radius:99px;margin:0 8px 8px 0;cursor:pointer}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column}
-.card h3{font-size:16.5px;margin:0 0 6px}.card p{font-size:14.5px;color:var(--mute);margin:0 0 12px;flex:1}
-.card .stack{margin:0 0 8px}
-.skills{display:grid;grid-template-columns:200px 1fr;gap:10px 20px;font-size:15.5px}
-.skills b{font-weight:650}
-.exp .row{margin-bottom:18px}.exp .row b{display:block}
-footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14.5px}
-@media(max-width:820px){h1{font-size:34px}.stats,.grid,.cols{grid-template-columns:1fr}.skills{grid-template-columns:1fr}nav a{margin-left:12px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;transition:.15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,20,40,.08)}
+.card h3{font-size:16.5px;margin:0 0 8px}.card p{font-size:14.5px;color:var(--mute);margin:10px 0 10px;flex:1}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}.how b{display:block;margin-bottom:4px}.how p{margin:0;color:var(--mute);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.skills{display:grid;grid-template-columns:150px 1fr;gap:12px 18px;font-size:15.5px}.skills b{font-weight:650}
+.chips span{display:inline-block;background:#eef1f7;border-radius:7px;padding:2px 9px;margin:2px 4px 2px 0;font-size:14px}
+.bg p{margin:0 0 14px}.bg b{display:block}
+footer{background:var(--navy);color:#9aa6c4;padding:44px 0;font-size:14.5px}footer a{color:#cfd9f2}
+.cta{background:var(--navy2);color:#fff;border-radius:18px;padding:34px;text-align:center}.cta h2{margin-bottom:8px}.cta p{color:#b3bfdc;margin:0 0 18px}
+@media(max-width:860px){.hero h1{font-size:34px}.stats,.grid,.how,.two,.viz,.case .top{grid-template-columns:1fr}.skills{grid-template-columns:1fr}nav a{margin-left:12px}.bar{grid-template-columns:110px 1fr 50px}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Sejal Khade</b><div><a href="#work">Work</a><a href="#projects">All projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Sejal Khade</b><div><a href="#work">Case studies</a><a href="#projects">All projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></div></nav>
 
-<main class="wrap">
-<header class="hero">
-  <h1>I build data pipelines, experiments and AI systems, and show the numbers behind them.</h1>
-  <p class="lead">Data and analytics engineer with an M.S. in Data Science from UT Arlington. My projects use SQL, dbt, Python, Snowflake and Claude, and every README says what is real data and what is simulated.</p>
-  <div class="btns"><a class="p" href="#work">See my work</a><a href="https://www.linkedin.com/in/sejallk/">LinkedIn</a><a href="https://github.com/SejalKhade">GitHub</a></div>
-  <div class="facts"><span>Fremont, CA · open to relocate</span><span>Open to: Data Engineer · Analytics Engineer · Data Analyst · Applied AI</span></div>
+<header class="hero"><div class="wrap">
+  <h1>I build data pipelines, experiments and AI systems, and <span>prove they work with numbers.</span></h1>
+  <p class="lead">Data and analytics engineer with an M.S. in Data Science (UT Arlington). Real public datasets, tested pipelines, live dashboards, open code. Every project says what is real and what is simulated.</p>
+  <div class="btns"><a class="p" href="#work">View case studies</a><a href="https://www.linkedin.com/in/sejallk/">LinkedIn</a><a href="https://github.com/SejalKhade">GitHub</a></div>
+  <div class="meta"><span>📍 Fremont, CA · open to relocate across the US</span><span>🎯 Data Engineer · Analytics Engineer · Data Analyst · Applied AI</span></div>
   <div class="stats">
-    <div class="stat"><b>3.44M</b><span>utility-storm records through a medallion pipeline</span></div>
-    <div class="stat"><b>+7.7 pt</b><span>visit lift measured in a 64K-customer randomized test</span></div>
-    <div class="stat"><b>48</b><span>dbt tests guarding a reconciliation pipeline</span></div>
-    <div class="stat"><b>33% → 99%</b><span>shipments completed after adding retries and recovery</span></div>
+    <div class="stat"><b>3.44M</b><span>utility-storm records in a medallion pipeline</span></div>
+    <div class="stat"><b>64K</b><span>customers in a randomized email test: +7.7 pt lift</span></div>
+    <div class="stat"><b>48</b><span>dbt tests on a financial reconciliation pipeline</span></div>
+    <div class="stat"><b>33% → 99%</b><span>simulated shipments completed with agent recovery</span></div>
   </div>
-</header>
+</div></header>
 
-<section id="work">
-  <h2>Featured work</h2>
-  <p class="sub">Four projects, each as problem, what I did, result.</p>
+<section id="work"><div class="wrap">
+  <h2>Case studies</h2>
+  <p class="sub">Each one: the question, what I built, and the measured result.</p>
 
   <article class="case">
-    <span class="tag">Data engineering</span><span class="tag s">Real public data</span>
-    <h3>Power Outage Risk Pipeline</h3>
-    <div class="cols">
-      <div><h4>Problem</h4><p>Which US electric utilities are most at risk of reliability failures when storms hit?</p></div>
-      <div><h4>What I did</h4><p>Joined EIA-861 utility data with NOAA storm events (3.44M records) in a Bronze, Silver, Gold pipeline. Modeled with dbt, orchestrated with Prefect and Airflow, tracked 28 MLflow experiments, explained risk with SHAP, and served it through FastAPI.</p></div>
-      <div><h4>Result</h4><p>First models scored ROC-AUC 1.0. I traced that to leakage from SAIDI-derived features, removed them, and the honest score is 0.667. Deployable to AWS or Azure.</p></div>
+    <div class="top">
+      <div class="shot"><a href="https://sejjjallll-power-outage-risk-dashboard.hf.space"><img src="img/outage.png" alt="Power Outage Risk dashboard showing 1,677 utilities, 336 high risk, state choropleth and risk charts"></a></div>
+      <div class="body">
+        <span class="tag">Data engineering</span><span class="tag s">Real data: EIA-861 + NOAA</span>
+        <h3>Power Outage Risk Pipeline</h3>
+        <div class="ps">
+          <div><h4>Question</h4><p>Which US electric utilities are most likely to have poor reliability when storms hit?</p></div>
+          <div><h4>Built</h4><p>A Bronze, Silver, Gold pipeline over 3.44M records. dbt models, Prefect and Airflow orchestration, 28 MLflow experiments, SHAP explanations, a FastAPI service and a live dashboard for 1,677 utilities.</p></div>
+          <div><h4>Result</h4><p>Early models scored a perfect 1.0. I found the leak (SAIDI-derived features), removed it, and reported the honest 0.667.</p></div>
+        </div>
+        <div class="stack">PySpark · dbt · Airflow · MLflow · SHAP · FastAPI · Docker · AWS S3/Athena · Azure Data Factory · Fabric</div>
+        <div class="links"><a href="https://sejjjallll-power-outage-risk-dashboard.hf.space">Live dashboard ↗</a><a href="https://github.com/SejalKhade/Power-Outage-Risk-Pipeline">Code</a></div>
+      </div>
     </div>
-    <div class="stack">PySpark · dbt · Airflow · MLflow · SHAP · FastAPI · Docker · AWS S3/Athena · Azure Data Factory · Fabric</div>
-    <div class="links"><a href="https://github.com/SejalKhade/Power-Outage-Risk-Pipeline">Code</a><a href="https://sejjjallll-power-outage-risk-dashboard.hf.space">Live dashboard</a></div>
+    <div class="viz">
+      <div><h5>Pipeline</h5><div class="flow"><div class="s">EIA-861 + NOAA</div><em>→</em><div class="b">Bronze</div><em>→</em><div class="s">Silver (dbt)</div><em>→</em><div class="gd">Gold</div><em>→</em><div class="o">MLflow · SHAP</div><em>→</em><div class="o">FastAPI · Dashboard</div></div><p class="note">Layers publish to AWS S3 (Athena) or Azure ADLS Gen2 with an ARM-deployable Data Factory pipeline.</p></div>
+      <div><h5>Model ROC-AUC, before and after the leakage fix</h5>
+        <div class="bar"><span>With leaked features</span><i class="r" style="width:100%"></i><b>1.00</b></div>
+        <div class="bar"><span>After fix</span><i class="g" style="width:66.7%"></i><b>0.667</b></div>
+        <p class="note">A score that looks too good is a bug. Catching it is the job.</p></div>
+    </div>
   </article>
 
   <article class="case">
-    <span class="tag">Analytics &amp; experimentation</span><span class="tag s">Real public data</span>
-    <h3>Email Campaign Incrementality</h3>
-    <div class="cols">
-      <div><h4>Problem</h4><p>Did two email campaigns cause purchases, or did they just reach people who would have bought anyway?</p></div>
-      <div><h4>What I did</h4><p>Analyzed the Hillstrom randomized test (64,000 customers). Checked randomization with SRM and covariate balance, measured lift against a no-email holdout, and replicated every test in R.</p></div>
-      <div><h4>Result</h4><p>+7.7 pt visit lift (p &lt; 0.001) and $770 incremental revenue per 1,000 emails. The women's email only worked on past women's buyers (+7.3 vs +1.1 pts). A targeting rule cuts sends 45% and keeps 89% of the lift.</p></div>
+    <div class="top">
+      <div class="shot"><a href="https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/"><img src="img/hsr.png" alt="Texas HSR and Robotaxi dashboard with KPIs and corridor map"></a></div>
+      <div class="body">
+        <span class="tag">Data engineering</span><span class="tag s">Real data: 7 government sources</span>
+        <h3>Texas High-Speed Rail + Robotaxi Cost Analysis</h3>
+        <div class="ps">
+          <div><h4>Question</h4><p>What do cost, emissions and demand look like if high-speed rail is paired with robotaxi first and last mile on Texas corridors?</p></div>
+          <div><h4>Built</h4><p>A pipeline joining 7 public datasets (TxDOT, BTS, ERCOT, EPA, Census) with Pandera validation, a DuckDB model, 3 adoption scenarios and a 1,000-run Monte Carlo, served in a Streamlit app. 29 tests.</p></div>
+          <div><h4>Result</h4><p>An interactive decision tool: pick a scenario and routes, and see riders, CO₂ avoided, revenue and cost versus flying and driving.</p></div>
+        </div>
+        <div class="stack">DuckDB · Pandera · Monte Carlo · Streamlit · GitHub Actions</div>
+        <div class="links"><a href="https://texas-hsr-robotaxi-transportation-supply-cost-analysis-ybo8p2r.streamlit.app/">Live app ↗</a><a href="https://github.com/SejalKhade/Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis">Code</a></div>
+      </div>
     </div>
-    <div class="stack">SQL · Python · R · statsmodels · DuckDB</div>
-    <div class="links"><a href="https://github.com/SejalKhade/email-campaign-incrementality">Code</a></div>
   </article>
 
   <article class="case">
-    <span class="tag">Data quality</span><span class="tag s">Synthetic data</span>
-    <h3>Recon Sentry</h3>
-    <div class="cols">
-      <div><h4>Problem</h4><p>Money moves between merchants, a platform and servicers, and the three ledgers rarely agree.</p></div>
-      <div><h4>What I did</h4><p>Built a dbt reconciliation pipeline with 10 models that detects 7 types of financial break. It runs on DuckDB locally and Snowflake in the cloud, orchestrated by Prefect with CI.</p></div>
-      <div><h4>Result</h4><p>48 dbt tests prove each break type is caught, and every run produces a reconciliation report finance can check.</p></div>
+    <div class="top" style="grid-template-columns:1fr">
+      <div class="body">
+        <span class="tag">Analytics &amp; experimentation</span><span class="tag s">Real data: Hillstrom randomized test</span>
+        <h3>Email Campaign Incrementality</h3>
+        <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:24px">
+          <div><h4>Question</h4><p>Did two email campaigns cause purchases, or reach people who would have bought anyway?</p></div>
+          <div><h4>Built</h4><p>Analysis of 64,000 customers against a no-email holdout. Checked randomization (SRM, covariate balance), then replicated every test in R.</p></div>
+          <div><h4>Result</h4><p>+7.7 pt visit lift (p &lt; 0.001), $770 incremental revenue per 1,000 emails. A targeting rule cuts sends 45% and keeps 89% of the lift.</p></div>
+        </div>
+        <div class="stack">SQL · Python · R · statsmodels · DuckDB</div>
+        <div class="links"><a href="https://github.com/SejalKhade/email-campaign-incrementality">Code</a></div>
+      </div>
     </div>
-    <div class="stack">dbt · DuckDB · Snowflake · Prefect · GitHub Actions</div>
-    <div class="links"><a href="https://github.com/SejalKhade/recon-sentry">Code</a></div>
+    <div class="viz">
+      <div><h5>Women's email: visit lift by customer segment (pts)</h5>
+        <div class="bar"><span>Past women's buyers</span><i style="width:100%"></i><b>+7.3</b></div>
+        <div class="bar"><span>Everyone else</span><i class="m" style="width:15%"></i><b>+1.1</b></div>
+        <p class="note">The campaign only works for one segment, so the targeting rule sends to that segment.</p></div>
+      <div><h5>Targeting rule vs sending to everyone</h5>
+        <div class="bar"><span>Emails sent</span><i class="m" style="width:55%"></i><b>−45%</b></div>
+        <div class="bar"><span>Lift kept</span><i class="g" style="width:89%"></i><b>89%</b></div>
+        <p class="note">Send fewer emails, keep nearly all of the effect.</p></div>
+    </div>
   </article>
 
   <article class="case">
-    <span class="tag">Applied AI</span><span class="tag s">Simulated</span>
-    <h3>Shipment Agent Orchestrator</h3>
-    <div class="cols">
-      <div><h4>Problem</h4><p>When many AI agents run in parallel, calls time out, carriers decline and processes crash. Most shipments get lost.</p></div>
-      <div><h4>What I did</h4><p>Built an asyncio engine with a concurrency cap, retries with backoff and jitter, crash-safe SQLite state and a human escalation queue. It has a full trace of every decision, and 7 tests.</p></div>
-      <div><h4>Result</h4><p>On 200 simulated shipments with 25% agent failures: 33% delivered without retries, 99% with them. The other 1% go to a person with a reason.</p></div>
+    <div class="top" style="grid-template-columns:1fr">
+      <div class="body">
+        <span class="tag">Applied AI</span><span class="tag s">Simulated, seeded, reproducible</span>
+        <h3>Shipment Agent Orchestrator</h3>
+        <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:24px">
+          <div><h4>Question</h4><p>When many AI agents run in parallel, calls time out, carriers decline and processes crash. How do you stop work being lost?</p></div>
+          <div><h4>Built</h4><p>An asyncio engine with a concurrency cap, retries with backoff and jitter, crash-safe SQLite state, a full decision trace and a human escalation queue. 7 tests.</p></div>
+          <div><h4>Result</h4><p>200 shipments, 25% of agent calls failing: 66 delivered without retries, 198 with them. The other 2 go to a person with a reason.</p></div>
+        </div>
+        <div class="stack">Python · asyncio · SQLite · pytest</div>
+        <div class="links"><a href="https://github.com/SejalKhade/shipment-agent-orchestrator">Code</a></div>
+      </div>
     </div>
-    <div class="stack">Python · asyncio · SQLite · pytest</div>
-    <div class="links"><a href="https://github.com/SejalKhade/shipment-agent-orchestrator">Code</a></div>
+    <div class="viz">
+      <div><h5>Flow</h5><div class="flow"><div class="o">Quote</div><em>→</em><div class="o">Dispatch</div><em>→</em><div class="o">Track</div><em>→</em><div class="o">Notify</div></div><p class="note">Each step: run, retry with backoff on failure, then escalate to a human. Every finished step is saved before the next starts.</p></div>
+      <div><h5>Shipments delivered, out of 200</h5>
+        <div class="bar"><span>No retries</span><i class="r" style="width:33%"></i><b>33%</b></div>
+        <div class="bar"><span>Retries + backoff</span><i class="g" style="width:99%"></i><b>99%</b></div></div>
+    </div>
   </article>
-</section>
 
-<section id="projects">
+  <article class="case">
+    <div class="top" style="grid-template-columns:1fr">
+      <div class="body">
+        <span class="tag">Data quality</span><span class="tag s">Synthetic data</span>
+        <h3>Recon Sentry: Financial Reconciliation</h3>
+        <div class="ps" style="grid-template-columns:repeat(3,1fr);gap:24px">
+          <div><h4>Question</h4><p>Money moves between merchants, a platform and servicers, and the three ledgers rarely agree.</p></div>
+          <div><h4>Built</h4><p>A dbt pipeline of 10 models that finds 7 types of financial break, on DuckDB locally and Snowflake in the cloud, orchestrated with Prefect and CI.</p></div>
+          <div><h4>Result</h4><p>48 dbt tests prove each break type is caught, so finance can trust the reconciliation report.</p></div>
+        </div>
+        <div class="stack">dbt · DuckDB · Snowflake · Prefect · GitHub Actions</div>
+        <div class="links"><a href="https://github.com/SejalKhade/recon-sentry">Code</a></div>
+      </div>
+    </div>
+    <div class="viz" style="grid-template-columns:1fr"><div><h5>Pipeline</h5><div class="flow"><div class="s">Merchant · Platform · Servicer ledgers</div><em>→</em><div class="b">Staging</div><em>→</em><div class="s">10 dbt models</div><em>→</em><div class="gd">7 break detectors</div><em>→</em><div class="o">48 tests</div><em>→</em><div class="o">Report</div></div></div></div>
+  </article>
+</div></section>
+
+<section class="alt" id="projects"><div class="wrap">
   <h2>All projects</h2>
-  <p class="sub">Filter by area. Data type is in the label.</p>
+  <p class="sub">Filter by area. Every card shows whether the data is real, synthetic or simulated.</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
-</section>
+</div></section>
 
-<section id="skills">
-  <h2>Skills</h2>
-  <p class="sub">Tools I have used in the projects above.</p>
-  <div class="skills">
-    <b>Languages</b><span>SQL, Python, R, VBA</span>
-    <b>Data platforms</b><span>Snowflake, BigQuery, DuckDB, PySpark, Databricks, AWS S3 / Athena, Azure Data Factory, Microsoft Fabric</span>
-    <b>Pipelines &amp; quality</b><span>dbt, Airflow, Dagster, Prefect, Pandera, GitHub Actions CI</span>
-    <b>BI &amp; reporting</b><span>Power BI, Tableau, Looker Studio, Streamlit, Excel</span>
-    <b>Stats &amp; ML</b><span>A/B and incrementality testing, statsmodels, scikit-learn, MLflow, SHAP</span>
-    <b>AI</b><span>Claude API, LangChain, LangGraph, RAG, FastAPI, Docker</span>
+<section><div class="wrap">
+  <h2>How I work</h2>
+  <p class="sub">The same habits show up in every repo.</p>
+  <div class="how">
+    <div><b>Tested</b><p>dbt tests, pytest suites and CI gates, so a pipeline proves its own output.</p></div>
+    <div><b>Measured</b><p>Results come from benchmarks, holdouts and baselines, not from claims.</p></div>
+    <div><b>Honest</b><p>Synthetic and simulated data is labeled. Leaks, gaps and limits are written down.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <p class="sub">Open to data engineering, analytics engineering, data analyst and applied AI roles in the US.</p>
-  <p><a href="https://www.linkedin.com/in/sejallk/"><b>LinkedIn</b></a> is the best way to reach me. Code is on <a href="https://github.com/SejalKhade"><b>GitHub</b></a>.</p>
-</section>
-</main>
-<footer><div class="wrap">© 2026 Sejal Khade · Data labeled Synthetic or Simulated is generated on purpose and stated in each project's README.</div></footer>
+<section class="alt" id="about"><div class="wrap two">
+  <div class="bg">
+    <h2>Background</h2>
+    <p style="margin-top:14px"><b>M.S. Data Science, University of Texas at Arlington</b>May 2026</p>
+    <p><b>PHN Technology</b>Analyzed 502K+ UPI payment transactions across 7 apps, found 17K+ suspected-fraud flags, and automated reporting that saved about 10 hours a week, with Excel and Tableau dashboards.</p>
+    <p><b>SEAR Labs, UT Arlington</b>Research on rooftop solar potential for 8,612 commercial buildings across 11 DFW counties, using geospatial analysis and Power BI.</p>
+  </div>
+  <div>
+    <h2>Skills</h2>
+    <div class="skills" style="margin-top:14px">
+      <b>Languages</b><div class="chips"><span>SQL</span><span>Python</span><span>R</span><span>VBA</span></div>
+      <b>Data platforms</b><div class="chips"><span>Snowflake</span><span>BigQuery</span><span>DuckDB</span><span>PySpark</span><span>Databricks</span><span>AWS S3 / Athena</span><span>Azure Data Factory</span><span>Fabric</span></div>
+      <b>Pipelines</b><div class="chips"><span>dbt</span><span>Airflow</span><span>Dagster</span><span>Prefect</span><span>Pandera</span><span>GitHub Actions</span></div>
+      <b>BI</b><div class="chips"><span>Power BI</span><span>Tableau</span><span>Looker Studio</span><span>Streamlit</span><span>Excel</span></div>
+      <b>Stats &amp; ML</b><div class="chips"><span>A/B testing</span><span>Incrementality</span><span>statsmodels</span><span>scikit-learn</span><span>MLflow</span><span>SHAP</span></div>
+      <b>AI</b><div class="chips"><span>Claude API</span><span>LangChain</span><span>LangGraph</span><span>RAG</span><span>FastAPI</span><span>Docker</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap"><div class="cta">
+  <h2>Hiring for a data role?</h2>
+  <p>I'm open to Data Engineer, Analytics Engineer, Data Analyst and Applied AI roles anywhere in the US.</p>
+  <div class="btns"><a class="p" href="https://www.linkedin.com/in/sejallk/">Message me on LinkedIn</a><a href="https://github.com/SejalKhade">See the code</a></div>
+</div></div></section>
+
+<footer><div class="wrap">© 2026 Sejal Khade · Projects marked Synthetic or Simulated use generated data by design, stated in each README. Screenshots are from the live apps.</div></footer>
 
 <script>
 const P=[
@@ -154,7 +245,6 @@ const P=[
 ["Spotify Vibe Shift A/B Test","Analytics","Simulated","Stratified A/B design with a skip-rate guardrail that points to a targeted launch instead of full rollout.","Python · SciPy · scikit-learn","https://github.com/SejalKhade/Spotify-Vibe-Shift-A-B-Test-Analysis"],
 ["Publisher Revenue Intelligence","Analytics","Synthetic","BigQuery + 10 dbt models (48 tests) + Looker Studio. Video RPM is 2.7x display; 24 of 50 publishers fill under 80%.","BigQuery · dbt · Looker Studio","https://github.com/SejalKhade/publisher-revenue-intelligence"],
 ["DFW Rooftop Solar & Grid Readiness","Data engineering","Real","Scores 8,612 commercial buildings across 11 counties: 15.71M MWh/yr potential. Power BI and Folium map.","GeoPandas · OSMnx · Power BI","https://github.com/SejalKhade/DFW-Commercial-Rooftop-Solar-Energy-and-Grid-Readiness-Analysis-"],
-["Texas HSR + Robotaxi Cost Analysis","Data engineering","Real","7 government datasets with Pandera checks and a 1,000-run Monte Carlo. HSR saves $102 per trip vs flying. 29 tests.","DuckDB · Pandera · Streamlit","https://github.com/SejalKhade/Texas-HSR-Robotaxi-Transportation-Supply-Cost-Analysis"],
 ["Retail BI: Snowflake + dbt","Data engineering","Demo data","Star schema in Snowflake, dbt marts for revenue, margin and LTV, Flask API into a D3.js dashboard.","Snowflake · dbt · Flask · D3.js","https://github.com/SejalKhade/retail-bi-snowflake-dbt"],
 ["Construction Job Cost Pipeline","Data engineering","Demo data","PySpark ingest, dbt models, Dagster orchestration. Every bad row is quarantined with a reason and a test proves nothing is lost.","PySpark · dbt · Dagster","https://github.com/SejalKhade/construction-job-cost-pipeline"],
 ["Battery Cell QC Pipeline","Data engineering","Simulated","49,500 sensor readings through Bronze/Silver/Gold. SPC plus Isolation Forest caught 14 of 15 defective cells, no healthy cell failed.","DuckDB · scikit-learn · Flask","https://github.com/SejalKhade/battery-cell-qc-pipeline"],
@@ -167,12 +257,10 @@ const P=[
 ["EnterpriseAI Handoff Kit","Applied AI","Simulated","Monitors a RAG system after handover. Freshness-aware ranking raised precision from 0.62 to 0.89, recall unchanged.","ChromaDB · Python","https://github.com/SejalKhade/EnterpriseAI-Handoff-Kit"],
 ["AB Fulfillment & Supply Defect Intelligence","Supply chain","Simulated","5.54M shipments, 9 SQL queries, caught all 3 seeded events with zero false positives; 18 escalations in a 13-sheet Excel report.","DuckDB · SQL · Excel · VBA","https://github.com/SejalKhade/AB-Fulfillment-and-Supply-Defect-Intelligence"]
 ];
-const areas=["All",...new Set(P.map(p=>p[1]))];
-const f=document.getElementById("filters"),g=document.getElementById("grid");
-function draw(a){g.innerHTML=P.filter(p=>a=="All"||p[1]==a).map(p=>`<div class="card"><h3>${p[0]}</h3><div><span class="tag">${p[1]}</span><span class="tag s">${p[2]}</span></div><p style="margin-top:10px">${p[3]}</p><div class="stack">${p[4]}</div><div class="links"><a href="${p[5]}">Code</a></div></div>`).join("");
+const areas=["All",...new Set(P.map(p=>p[1]))],f=document.getElementById("filters"),g=document.getElementById("grid");
+function draw(a){g.innerHTML=P.filter(p=>a=="All"||p[1]==a).map(p=>`<div class="card"><h3>${p[0]}</h3><div><span class="tag">${p[1]}</span><span class="tag s">${p[2]}</span></div><p>${p[3]}</p><div class="stack" style="margin:0 0 10px">${p[4]}</div><div class="links"><a href="${p[5]}">View code →</a></div></div>`).join("");
 f.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.textContent==a))}
-areas.forEach(a=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>draw(a);f.appendChild(b)});
-draw("All");
+areas.forEach(a=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>draw(a);f.appendChild(b)});draw("All");
 </script>
 </body>
 </html>
