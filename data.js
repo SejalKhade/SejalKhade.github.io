@@ -40,7 +40,7 @@ export const PROJECTS = [
  stack:"Python · SQL · Claude · Streamlit"
 },
 {
- id:"orchestrator", roles:["ai", "founding", "sc"], feat:1, t:"Shipment Agent Orchestrator", a:"Applied AI", d:"Simulated", cover:null,
+ id:"orchestrator", roles:["ai", "founding", "sc"], t:"Shipment Agent Orchestrator", a:"Applied AI", d:"Simulated", cover:null,
  tag:"Keeps parallel AI agents reliable when calls time out, carriers decline or the process crashes. Retries, crash-safe state, human escalation.",
  kpi:[["33% → 99%","shipments delivered"],["198 / 200","delivered with retries"],["2","escalated to a human"],["7 / 7","tests passing"]],
  q:"When many AI agents run in parallel, calls time out, carriers decline and processes crash. How do you stop work being lost?",
@@ -73,7 +73,7 @@ $ python -m pytest -q
  stack:"FastAPI · Claude · Streamlit · Docker · GitHub Actions"
 },
 {
- id:"ab", roles:["sc", "analyst"], feat:1, t:"Fulfillment & Supply Defect Intelligence", a:"Supply chain", d:"Simulated", cover:"assets/ab_out.jpg",
+ id:"ab", roles:["sc", "analyst"], t:"Fulfillment & Supply Defect Intelligence", a:"Supply chain", d:"Simulated", cover:"assets/ab_out.jpg",
  tag:"Finds where fulfillment, inventory and suppliers go wrong, ranks causes and turns them into an owned escalation list and an Excel report.",
  kpi:[["5.54M","simulated shipments"],["3 of 3","seeded events found, 0 false positives"],["18","prioritized escalations"],["69","tests"]],
  q:"Where are fulfillment, inventory and suppliers going wrong, and who owns the fix?",
@@ -158,5 +158,58 @@ Break types: orphan_contract · timing_break · amount_break · orphan_claim
  r:"Video RPM is $13.98 vs $5.24 for display on 15% of impressions. Underfilled publishers represent an estimated $45.7M of unfilled revenue.",
  shots:[], liveExternal:"https://datastudio.google.com/reporting/216bc45d-1a48-4ae0-9763-1ddb2a894cad", code:GH+"publisher-revenue-intelligence",
  note:"Modeled on AdSense and Ad Manager metrics with synthetic data.", stack:"BigQuery · dbt · Looker Studio · Python"
+},
+{
+ id:"handoff", roles:["ai","founding","de"], feat:1, t:"Handoff Kit: RAG Observability", a:"Applied AI", d:"Bundled corpus", cover:null,
+ tag:"Tells a client when their RAG system quietly goes stale: freshness-aware ranking, hash-verified content drift, and a retrieval eval.",
+ kpi:[["0.62 → 0.89","retrieval precision"],["50% → 10%","false positive rate"],["1.00","recall kept"],["2/6 → 6/6","out-of-scope questions rejected"]],
+ q:"After an AI project is handed over, how does the client know when retrieval quality has started to degrade?",
+ b:"A FastAPI service with a Node.js integration layer and a Streamlit dashboard. It scores every chunk on embedding age, detects content drift by comparing SHA256 hashes, and runs a labelled query set with and without freshness-aware ranking.",
+ r:"On the bundled corpus (10 documents, 21 chunks, 18 labelled queries) precision rose from 0.6154 to 0.8889 and false positives fell from 5 to 1, with recall unchanged at 1.00.",
+ shots:[], code:GH+"EnterpriseAI-Handoff-Kit",
+ log:`Retrieval eval: 10 documents, 21 chunks, 18 labelled queries
+metric               no freshness   with freshness
+precision               0.6154         0.8889   (+27.4 pts)
+recall                  1.0000         1.0000
+f1                      0.7619         0.9412   (+17.9 pts)
+false positive rate     0.5000         0.1000
+accuracy                0.7222         0.9444
+confusion matrix: TP 8 / FP 5 / TN 5 / FN 0  ->  TP 8 / FP 1 / TN 9 / FN 0
+out-of-scope questions rejected: 2/6 -> 6/6 (IDF-mass gate)
+
+Source: results table in the project README.`,
+ table:{h:["Metric","Without freshness ranking","With"],rows:[["Precision","0.6154","0.8889"],["Recall","1.0000","1.0000"],["F1","0.7619","0.9412"],["False positive rate","0.5000","0.1000"],["Accuracy","0.7222","0.9444"]]},
+ flow:[["Documents","sv"],["ChromaDB","b"],["Freshness + drift","gd"],["FastAPI","o"],["Node layer","sv"],["Dashboard","o"]],
+ note:"Design choice: staleness is a graded penalty, not a filter. Dropping stale chunks cut recall to 0.70; the penalty keeps it at 1.00. Results are from the bundled corpus, not a client system.",
+ stack:"FastAPI · Node.js · ChromaDB · SQLAlchemy · Streamlit · Claude · Docker"
+},
+{
+ id:"voice", roles:["ai","founding"], feat:1, t:"Voice QA Harness", a:"Applied AI", d:"Real phone calls", cover:null,
+ tag:"An automated caller that phones an AI voice agent, plays a patient, and files defect reports where every quote is checked against the transcript.",
+ kpi:[["10","real calls, 10 scenarios"],["4","verification gates per finding"],["10 of 10","calls reproduced the top defects"],["19","tests passing"]],
+ q:"How do you test a voice AI agent at scale without trusting a model's opinion of its own findings?",
+ b:"Places real outbound calls through Twilio, drives each one with a Claude patient persona, records audio, and produces speaker-attributed transcripts. Each candidate bug passes a schema check, a verbatim transcript match, a fact-dependency check and repeated independent adjudication before it counts.",
+ r:"Across 10 calls it found a 15-40 second response delay on slow turns and the same fabricated date of birth in 10 of 10 calls, each backed by quoted transcript evidence.",
+ shots:[], code:GH+"voice-bot-patient-impersonation",
+ log:`Voice QA run: 10 calls, 10 scenarios, about 35 minutes of conversation
+call  avg response time   slowest turn
+S01        21.1s            38.8s
+S02         6.8s            21.7s
+S03        16.3s            29.8s
+S04        15.3s            26.5s
+S05        24.6s            37.8s
+S06        16.6s            30.9s
+S07        15.0s            26.0s
+S09        14.8s            22.7s
+S13        15.6s            40.3s
+S14        20.4s            30.2s
+caller reply latency: 1-3s throughout
+finding: same fabricated date of birth stated in 10 of 10 calls
+
+Source: BUG_REPORT.md in the project repo.`,
+ table:{h:["Finding","Reproduced","Evidence"],rows:[["Slow responses (slowest turn 40.3s)","10 of 10 calls","Measured from turn timestamps"],["Same fabricated date of birth","10 of 10 calls","Verbatim quote in each transcript"]]},
+ flow:[["Twilio call","sv"],["Claude persona","o"],["Transcript","b"],["4 gates","gd"],["Bug report","o"]],
+ note:"Findings are grouped by pattern, because a bug that repeats across independent calls is stronger evidence than one instance. The report lists what it discarded as well as what it kept.",
+ stack:"Python · Twilio · Claude · Streamlit · pytest"
 }
 ];
